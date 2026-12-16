@@ -146,6 +146,7 @@ h1:hover::after{opacity:.9;animation:gl2 .5s steps(2,end) infinite}
 .qr-panel{border-top:1px solid var(--line);padding:18px 0;text-align:center;scroll-margin-top:24px}
 .qr-panel img{display:block;margin:0 auto 12px;width:min(100%,225px);height:auto;border-radius:6px}
 .qr-panel p{margin:0 auto 8px;max-width:34ch;color:var(--fg);font:14px/1.5 var(--sans)}
+.qr-panel code{display:inline-block;font:500 13px/1.5 var(--mono);color:var(--fg-bright);user-select:all}
 .qr-panel a{display:inline-block;padding:4px;font-size:12px}
 @media(max-width:370px){.messenger{padding:0 10px;font-size:12px}.channel,.telegram-link{gap:6px}.telegram-link{margin-right:50px}}
 
@@ -364,6 +365,7 @@ footer .prompt{color:var(--lime)}
         </summary>
         <div class="qr-panel" id="wechat-qr">
           <img src="assets/contacts/wechat.png" width="720" height="720" loading="lazy" alt="WeChat QR · el'Aria">
+          <p>WeChat ID <code>wxid_r58tngr3n41322</code></p>
           <p data-ru="В WeChat отсканируйте код камерой или выберите его из галереи." data-en="Use the WeChat scanner to scan this code or select it from your photos.">В WeChat отсканируйте код камерой или выберите его из галереи.</p>
           <a href="assets/contacts/wechat.png" download="wechat-elaria.png" data-ru="Скачать QR-код" data-en="Download QR code">Скачать QR-код</a>
         </div>
