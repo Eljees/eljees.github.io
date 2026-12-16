@@ -247,6 +247,17 @@ footer .prompt{color:var(--lime)}
 .oss-cases .desc{margin:6px 0 0}
 .oss-cases .oss-quote{margin:8px 0 0;color:var(--fg);overflow-wrap:anywhere}
 .oss-cases cite{margin-left:6px;color:var(--dim);font:400 12px/1.5 var(--mono)}
+
+#press, .press-story, #offzone-2026{scroll-margin-top:24px}
+.press-story{border-left:2px solid var(--mag);padding-left:clamp(14px,3vw,24px)}
+.press-story .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:12px}
+.press-story .byline strong{color:var(--mag-soft);font:700 16px/1.35 var(--mono)}
+.press-story h3{font-size:clamp(18px,3vw,22px);line-height:1.35;text-wrap:balance}
+.press-story .desc{color:var(--fg);max-width:68ch}
+.press-story figure{margin:18px 0;padding:14px 18px;background:var(--panel);border:1px solid var(--line-hot)}
+.press-story blockquote{margin:0;font:500 clamp(15px,2vw,17px)/1.55 var(--mono);color:var(--cyan-soft)}
+.press-story figcaption{margin:6px 0 0}
+.press-story .filelinks a{line-height:1.5}
 </style>
 </head>
 <body>
@@ -273,6 +284,7 @@ footer .prompt{color:var(--lime)}
     <li><a href="https://scholar.google.com/citations?user=iH0LwcAAAAAJ">Google Scholar</a></li>
 <li><a href="https://orcid.org/0009-0007-8414-2610">ORCID</a></li>
     <li><a href="https://habr.com/ru/users/psycho_drake/">Habr</a></li>
+    <li><a href="#press" data-ru="В медиа" data-en="Media">В медиа</a></li>
   </ul>
 </header>
 
@@ -394,6 +406,25 @@ footer .prompt{color:var(--lime)}
   </ul>
 </details>
 
+<section aria-labelledby="press">
+  <h2 id="press"><span class="hash">//</span><span data-ru="В фокусе медиа" data-en="In the media">В фокусе медиа</span><span class="bar"></span></h2>
+  <article class="press-story" id="tproger-2026-09-offzone">
+    <p class="byline meta">
+      <strong>Tproger</strong>
+      <time datetime="2026-09-18" data-ru="18 сентября 2026" data-en="18 September 2026">18 сентября 2026</time>
+      <span data-ru="Экспертный комментарий" data-en="Expert commentary">Экспертный комментарий</span>
+    </p>
+    <h3 data-ru="AI пишет, AI проверяет: почему уязвимости появляются пачками и как понять, какие из них настоящие" data-en="AI writes, AI checks: why vulnerabilities arrive in batches and how to tell which are real">AI пишет, AI проверяет: почему уязвимости появляются пачками и как понять, какие из них настоящие</h3>
+    <p class="meta"><span data-ru="Автор статьи — Ислам Виндижев" data-en="Article by Islam Vindizhev">Автор статьи — Ислам Виндижев</span></p>
+    <p class="desc" data-ru="Юрий Туманов объясняет, как сверить вывод языковой модели с исходным кодом и когда передать предупреждение SAST на проверку специалисту." data-en="Yury Tumanov explains how to check a language model’s assessment against the source code and when a SAST alert needs human review.">Юрий Туманов объясняет, как сверить вывод языковой модели с исходным кодом и когда передать предупреждение SAST на проверку специалисту.</p>
+    <figure>
+      <blockquote data-ru="«Придумать вывод легко, придумать проверяемую улику сложно»." data-en="“It’s easy to invent a conclusion. It’s hard to invent evidence that stands up to scrutiny.”">«Придумать вывод легко, придумать проверяемую улику сложно».</blockquote>
+      <figcaption class="meta"><span data-ru="Юрий Туманов в комментарии для Tproger" data-en="Yury Tumanov for Tproger · translated from Russian">Юрий Туманов в комментарии для Tproger</span></figcaption>
+    </figure>
+    <p class="filelinks"><a href="https://tproger.ru/articles/ai-piwet-ai-proveryaet-pochemu-uyazvimosti-poyavlyayutsya-pachkami-i-k" data-ru="Читать на Tproger" data-en="Read on Tproger">Читать на Tproger</a><a href="#offzone-2026" data-ru="Доклад на OFFZONE 2026" data-en="OFFZONE 2026 talk">Доклад на OFFZONE 2026</a></p>
+  </article>
+</section>
+
 <h2><span class="hash">//</span><span data-ru="Выступления" data-en="Talks">Выступления</span><span class="bar"></span></h2>
 <div class="talk-photos" id="talk-photos">
   <figure class="talk-photo">
@@ -494,7 +525,7 @@ footer .prompt{color:var(--lime)}
     <a href="slides/Tumanov_ZeroFalse_OFFZONE_2026.pdf" data-ru="Презентация (PDF)" data-en="Slides (PDF)">Презентация (PDF)</a>
     <a href="https://offzone.moscow/upload/iblock/b9f/4dpabonhkb2shd94u1amvqpxpqk2vgkm/AppSec_Zone_Tumanov_%D0%9EFFZONE2026.pdf" data-ru="Копия на сайте конференции" data-en="Copy on the conference site">Копия на сайте конференции</a>
     <a href="https://offzone.moscow/program/zerofalse-for-sast-local-llms-evidence-gating-and-triage-without-hallucinated-verdicts/" data-ru="Страница доклада" data-en="Talk page">Страница доклада</a>
-    <a href="https://tproger.ru/articles/ai-piwet-ai-proveryaet-pochemu-uyazvimosti-poyavlyayutsya-pachkami-i-k" data-ru="Разбор доклада на Tproger" data-en="Tproger write-up">Разбор доклада на Tproger</a>
+    <a href="#tproger-2026-09-offzone" data-ru="Комментарий для Tproger" data-en="Tproger commentary">Комментарий для Tproger</a>
   </p>
   <p class="filelinks"><a href="assets/certificates/offzone-2026-speaker-certificate-redacted.pdf" data-ru="Сертификат BI.ZONE: доклад включён в программу (PDF, публичная копия)" data-en="BI.ZONE certificate of talk selection (redacted PDF)">Сертификат BI.ZONE: доклад включён в программу (PDF, публичная копия)</a></p>
   <div class="video" data-src="https://www.youtube-nocookie.com/embed/1-k3_9xWoNc?autoplay=1">
@@ -602,15 +633,6 @@ footer .prompt{color:var(--lime)}
 <div class="item">
   <h3 data-ru="XI Национальный форум информационной безопасности (Инфофорум)" data-en="11th National Information Security Forum (Infoforum)">XI Национальный форум информационной безопасности (Инфофорум)</h3>
   <p class="meta" data-ru="«Информационная безопасность России в условиях глобального информационного общества» · Москва · 29–30 января 2009" data-en="&quot;Information security of Russia in a global information society&quot; · Moscow · 29–30 January 2009">«Информационная безопасность России в условиях глобального информационного общества» · Москва · 29–30 января 2009</p>
-</div>
-
-<h2><span class="hash">//</span><span data-ru="Пресса о работе" data-en="Press coverage">Пресса о работе</span><span class="bar"></span></h2>
-
-<div class="item">
-  <h3 data-ru="AI пишет, AI проверяет: почему уязвимости появляются пачками и как понять, какие из них настоящие" data-en="AI writes, AI checks: why vulnerabilities arrive in batches and how to tell which are real">AI пишет, AI проверяет: почему уязвимости появляются пачками и как понять, какие из них настоящие</h3>
-  <p class="meta" data-ru="Ислам Виндижев · Tproger · 18 сентября 2026" data-en="Islam Vindizhev · Tproger · 18 September 2026">Ислам Виндижев · Tproger · 18 сентября 2026</p>
-  <p class="desc" data-ru="Материал с экспертными комментариями Юрия Туманова по теме доклада на OFFZONE 2026: поток сработок SAST, почему уверенному ответу модели верить нельзя, evidence-gate как требование перечислить проверяемые улики до вердикта и принцип «автоматизируем только обратимые решения»." data-en="An article featuring expert commentary by Yury Tumanov on his OFFZONE 2026 talk: the flow of SAST findings, why a confident model answer cannot be trusted, the evidence gate as a requirement to list verifiable facts before a verdict, and the rule of automating only reversible decisions.">Материал с экспертными комментариями Юрия Туманова по теме доклада на OFFZONE 2026: поток сработок SAST, почему уверенному ответу модели верить нельзя, evidence-gate как требование перечислить проверяемые улики до вердикта и принцип «автоматизируем только обратимые решения».</p>
-  <p class="filelinks"><a href="https://tproger.ru/articles/ai-piwet-ai-proveryaet-pochemu-uyazvimosti-poyavlyayutsya-pachkami-i-k" data-ru="Читать на Tproger" data-en="Read on Tproger">Читать на Tproger</a></p>
 </div>
 
 <h2><span class="hash">//</span><span data-ru="Публикации" data-en="Publications">Публикации</span><span class="bar"></span></h2>
