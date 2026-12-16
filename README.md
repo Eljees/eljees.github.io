@@ -65,3 +65,4 @@ pwsh -File ./tools/update-oss-stats.ps1 -WriteOnly
 
 - `slides/Tumanov_ZeroFalse_ISCRA_2026.pdf` — ISCRA Talks 2026
 - `slides/Tumanov_ZeroFalse_OFFZONE_2026.pdf` — OFFZONE 2026, трек AppSec.Zone
+- [«УМНИК-Сколковец»](slides/Tumanov_UMNIK_Skolkovo_2011.pdf) — презентация проекта, Москва, 15 марта 2011 года
