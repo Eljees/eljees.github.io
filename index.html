@@ -34,6 +34,7 @@
       "https://scholar.google.com/citations?user=iH0LwcAAAAAJ",
       "https://github.com/Eljees",
       "https://www.linkedin.com/in/yury-tumanov-bb55b531/",
+      "https://t.me/psychodrake",
       "https://habr.com/ru/users/psycho_drake/"
     ]
   }
@@ -123,6 +124,30 @@ h1:hover::after{opacity:.9;animation:gl2 .5s steps(2,end) infinite}
   transition:all .15s}
 .links a:hover{color:var(--cyan);border-color:var(--cyan);text-shadow:none;
   box-shadow:0 0 22px rgba(38,224,255,.25) inset,0 0 18px rgba(38,224,255,.18)}
+
+.contacts{display:grid;gap:10px;margin-top:12px;align-items:start;scroll-margin-top:24px}
+@media(min-width:680px){.contacts{grid-template-columns:1fr 1fr}}
+.messenger{display:grid;background:var(--panel);border:1px solid var(--line-hot);padding:0 15px;
+  font:500 13px/1.5 var(--mono);color:var(--fg-bright)}
+.messenger details,.telegram-link{grid-area:1 / 1}
+.messenger summary,.telegram-link,.channel,.qr-toggle{display:flex;align-items:center;gap:10px}
+.messenger summary,.telegram-link{min-height:54px;padding:8px 0}
+.messenger summary{list-style:none;cursor:pointer;justify-content:space-between}
+.messenger summary::-webkit-details-marker{display:none}
+.telegram-link{z-index:1;align-self:start;justify-self:start;margin-right:65px;color:var(--fg-bright)}
+.messenger .telegram-qr{width:max-content;margin-left:auto}
+.messenger svg{width:20px;height:20px;flex:none;color:var(--cyan)}
+.messenger .handle{font-weight:400;color:var(--fg)}
+.messenger a:hover,.messenger summary:hover .channel,.messenger summary:hover .qr-toggle{color:var(--cyan-soft)}
+.messenger :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.qr-toggle{gap:8px;color:var(--mag-soft);letter-spacing:.08em;font-size:12px}
+.qr-toggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.messenger details[open] .qr-toggle::after{transform:translateY(2px) rotate(225deg)}
+.qr-panel{border-top:1px solid var(--line);padding:18px 0;text-align:center;scroll-margin-top:24px}
+.qr-panel img{display:block;margin:0 auto 12px;width:min(100%,225px);height:auto;border-radius:6px}
+.qr-panel p{margin:0 auto 8px;max-width:34ch;color:var(--fg);font:14px/1.5 var(--sans)}
+.qr-panel a{display:inline-block;padding:4px;font-size:12px}
+@media(max-width:370px){.messenger{padding:0 10px;font-size:12px}.channel,.telegram-link{gap:6px}.telegram-link{margin-right:50px}}
 
 /* ── секции ────────────────────────────────────────── */
 h2{display:flex;align-items:center;gap:12px;margin:68px 0 26px;
@@ -313,6 +338,38 @@ footer .prompt{color:var(--lime)}
     <li><a href="https://habr.com/ru/users/psycho_drake/">Habr</a></li>
     <li><a href="#press" data-ru="В медиа" data-en="Media">В медиа</a></li>
   </ul>
+  <div id="contacts" class="contacts">
+    <div class="messenger">
+      <a class="telegram-link" href="https://t.me/psychodrake">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 11.1 21 3.5q1.6-.6 1.2 1.3l-3.1 15q-.3 1.6-1.9.6l-6.4-4.8q-.9-.6-.1-1.4l6.9-6.4q.5-.5-.2-.2L8.5 13.2q-.9.6-2.1.2L2 12.1q-1.3-.5 0-1Z"/></svg>
+        <span>Telegram <span class="handle">@psychodrake</span></span>
+      </a>
+      <details>
+        <summary class="telegram-qr" aria-label="Telegram QR"><span class="qr-toggle">QR</span></summary>
+        <div class="qr-panel" id="telegram-qr">
+          <img src="assets/contacts/telegram.png" width="592" height="592" loading="lazy" alt="Telegram QR · @psychodrake">
+          <p data-ru="Отсканируйте код камерой телефона, чтобы написать мне в Telegram." data-en="Scan with your phone’s camera to message me on Telegram.">Отсканируйте код камерой телефона, чтобы написать мне в Telegram.</p>
+          <a href="assets/contacts/telegram.png" download="telegram-psychodrake.png" data-ru="Скачать QR-код" data-en="Download QR code">Скачать QR-код</a>
+        </div>
+      </details>
+    </div>
+    <div class="messenger">
+      <details>
+        <summary>
+          <span class="channel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M9 2C4.4 2 1 5 1 8.8c0 2.1 1.1 4 3 5.3l-.8 2.7 3-1.5 2.1.4C7.2 11 11.6 7.3 17 7.8 16.4 4.5 13.1 2 9 2ZM6.3 6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm5.5 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM16 9c-3.9 0-6.9 2.5-6.9 5.8s3 5.8 6.9 5.8l2.4-.4 2.8 1.4-.7-2.4c1.6-1 2.5-2.6 2.5-4.4C23 11.5 20 9 16 9Zm-2.4 3.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+            <span>WeChat <span class="handle">el'Aria</span></span>
+          </span>
+          <span class="qr-toggle">QR</span>
+        </summary>
+        <div class="qr-panel" id="wechat-qr">
+          <img src="assets/contacts/wechat.png" width="720" height="720" loading="lazy" alt="WeChat QR · el'Aria">
+          <p data-ru="В WeChat отсканируйте код камерой или выберите его из галереи." data-en="Use the WeChat scanner to scan this code or select it from your photos.">В WeChat отсканируйте код камерой или выберите его из галереи.</p>
+          <a href="assets/contacts/wechat.png" download="wechat-elaria.png" data-ru="Скачать QR-код" data-en="Download QR code">Скачать QR-код</a>
+        </div>
+      </details>
+    </div>
+  </div>
 </header>
 
 <h2><span class="hash">//</span><span data-ru="Результаты" data-en="Headline results">Результаты</span><span class="bar"></span></h2>
