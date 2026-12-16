@@ -232,6 +232,31 @@ footer .prompt{color:var(--lime)}
   #iccc-2026 .play{padding:10px}
 }
 
+/* КИБ-2026 · кадры доклада, иллюстрации и сборник */
+#kib-2026-mephi,#kib-2026-paper,.kib-gallery{scroll-margin-top:24px}
+#kib-2026-mephi .video{max-width:100%;background:#10131f url("assets/photos/kib-2026/opening.webp") 104% center/auto 108% no-repeat}
+#kib-2026-mephi .play{align-items:flex-start;gap:0;padding:5%;text-align:left;text-transform:none;
+  background:linear-gradient(90deg,#10131f 44%,rgba(16,19,31,.85) 48%,transparent 68%)}
+#kib-2026-mephi .play::before{display:none}
+#kib-2026-mephi .play .kib-venue{color:#26e0ff;font-size:clamp(9px,1.6vw,13px);letter-spacing:.1em;line-height:1.4}
+#kib-2026-mephi .play strong{max-width:54%;text-wrap:balance;font:700 clamp(15px,4.2vw,34px)/1.16 var(--sans);
+  margin:3% 0 5%;color:#fff;letter-spacing:-.015em}
+#kib-2026-mephi .play .kib-watch{display:flex;align-items:center;gap:9px;color:#fff;font-size:clamp(10px,1.75vw,14px);letter-spacing:0}
+#kib-2026-mephi .kib-watch::before{content:"";border-left:1em solid #ff2d95;border-block:.65em solid transparent}
+#kib-2026-mephi .play:focus-visible{outline:2px solid var(--cyan);outline-offset:-6px}
+.kib-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.kib-books{grid-template-columns:16fr 16fr 9fr 9fr}
+.kib-gallery figure{min-width:0;margin:0}
+.kib-gallery img{display:block;width:100%;height:auto;border:1px solid var(--line-hot)}
+.kib-gallery a:is(:hover,:focus-visible) img{border-color:var(--cyan)}
+.kib-gallery figcaption{font:400 12px/1.5 var(--mono);margin-top:5px}
+.kib-gallery figcaption a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+  .kib-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #kib-2026-mephi-gallery figure:nth-child(4){grid-area:1/2}
+  #kib-2026-mephi-gallery figure:nth-child(5){grid-area:2/2}
+}
+
 .speaker-comment{margin:20px 0;padding:16px 18px;border:1px solid var(--line-hot);background:var(--panel)}
 .speaker-comment summary{cursor:pointer;color:var(--cyan);font-size:14px;font-weight:600;line-height:1.6}
 .speaker-comment summary::marker{color:var(--mag)}
@@ -485,6 +510,51 @@ footer .prompt{color:var(--lime)}
   </div>
 </div>
 
+<div class="item" id="kib-2026-mephi">
+  <h3 data-ru="Доказательный триаж SAST с локальными языковыми моделями" data-en="Evidence-based SAST triage with local language models">Доказательный триаж SAST с локальными языковыми моделями</h3>
+  <p class="meta" data-ru="КИБ-2026 · НИЯУ МИФИ, Москва · 3 декабря 2026 · очный доклад" data-en="KIB 2026 · MEPhI, Moscow · 3 December 2026 · in-person talk">КИБ-2026 · НИЯУ МИФИ, Москва · 3 декабря 2026 · очный доклад</p>
+  <p class="meta" data-ru="Секция № 4 «Безопасность разработки программного обеспечения» · К-312" data-en="Track 4 · Secure Software Development · Room K-312">Секция № 4 «Безопасность разработки программного обеспечения» · К-312</p>
+  <p class="desc" data-ru="Анализатор нашёл в коде http://. Приложение передаёт данные без шифрования или строка просто задаёт пространство имён в XML? Показываю, как локальная модель находит факты в коде, как их проверить программно и когда передать вопрос специалисту." data-en="A static analyser flags http:// in the code. Does the app send unencrypted data, or does the string simply identify an XML namespace? I show how a local model finds evidence in code, how to verify it programmatically and when to ask a human reviewer.">Анализатор нашёл в коде http://. Приложение передаёт данные без шифрования или строка просто задаёт пространство имён в XML? Показываю, как локальная модель находит факты в коде, как их проверить программно и когда передать вопрос специалисту.</p>
+  <p class="filelinks">
+    <a href="https://www.youtube.com/watch?v=_ccl3NrUb_Q" data-ru="Запись на YouTube" data-en="Watch on YouTube">Запись на YouTube</a>
+    <a href="https://kib.mephi.ru/assets/program/pr2026napr4.pdf" data-ru="Программа секции (PDF)" data-en="Track programme (PDF)">Программа секции (PDF)</a>
+    <a href="#kib-2026-paper" data-ru="Тезисы и фото сборника" data-en="Paper and photos">Тезисы и фото сборника</a>
+  </p>
+  <div class="video" data-src="https://www.youtube-nocookie.com/embed/_ccl3NrUb_Q?autoplay=1">
+    <button class="play" type="button">
+      <span class="kib-venue" data-ru="МИФИ · КИБ-2026" data-en="MEPhI · KIB 2026">МИФИ · КИБ-2026</span>
+      <strong data-ru="Доказательный триаж SAST" data-en="Evidence-based SAST triage">Доказательный триаж SAST</strong>
+      <span class="kib-watch" data-ru="Смотреть доклад" data-en="Play talk">Смотреть доклад</span>
+    </button>
+  </div>
+  <div class="kib-gallery" id="kib-2026-mephi-gallery">
+    <figure>
+      <a href="assets/photos/kib-2026/opening.webp"><img src="assets/photos/kib-2026/opening.webp" width="800" height="800" loading="lazy" decoding="async" alt="Юрий Туманов у первого слайда в аудитории К-312"></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=_ccl3NrUb_Q&amp;t=15s" data-ru="00:15 · Начало доклада" data-en="00:15 · Opening">00:15 · Начало доклада</a></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/evidence.webp"><img src="assets/photos/kib-2026/evidence.webp" width="840" height="840" loading="lazy" decoding="async" alt="Разбор слайда «Как проверяется вердикт» в НИЯУ МИФИ"></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=_ccl3NrUb_Q&amp;t=320s" data-ru="05:20 · Проверка вердикта" data-en="05:20 · Checking a verdict">05:20 · Проверка вердикта</a></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/questions.webp"><img src="assets/photos/kib-2026/questions.webp" width="748" height="748" loading="lazy" decoding="async" alt="Юрий Туманов отвечает на вопросы после доклада"></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=_ccl3NrUb_Q&amp;t=845s" data-ru="14:05 · Вопросы из зала" data-en="14:05 · Audience Q&amp;A">14:05 · Вопросы из зала</a></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/opening-cyberpunk.webp"><img src="assets/photos/kib-2026/opening-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="ИИ-иллюстрация. Светящийся куб над ладонью спикера"></a>
+      <figcaption><span data-ru="ИИ-иллюстрация · 00:15" data-en="AI illustration · 00:15">ИИ-иллюстрация · 00:15</span></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/evidence-cyberpunk.webp"><img src="assets/photos/kib-2026/evidence-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="ИИ-иллюстрация. Спикер у неоновой схемы проверки фактов"></a>
+      <figcaption><span data-ru="ИИ-иллюстрация · 05:20" data-en="AI illustration · 05:20">ИИ-иллюстрация · 05:20</span></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/questions-cyberpunk.webp"><img src="assets/photos/kib-2026/questions-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="ИИ-иллюстрация. Обсуждение на фоне цифровой карты"></a>
+      <figcaption><span data-ru="ИИ-иллюстрация · 14:05" data-en="AI illustration · 14:05">ИИ-иллюстрация · 14:05</span></figcaption>
+    </figure>
+  </div>
+</div>
+
 <div class="item" id="ccci-2026">
   <h3>Evidence-Gated SAST Triage with Small Local LLMs: A ZeroFalse-Inspired Precision-First Pipeline</h3>
   <p class="meta" data-ru="IEEE CCCI 2026 · Cybersecurity 1 · 17 октября 2026 · Шанхай, Китай · доклад по видеосвязи из Шанхая" data-en="IEEE CCCI 2026 · Cybersecurity 1 · 17 October 2026 · Shanghai, China · presented by video link from Shanghai">IEEE CCCI 2026 · Cybersecurity 1 · 17 октября 2026 · Шанхай, Китай · доклад по видеосвязи из Шанхая</p>
@@ -638,6 +708,35 @@ footer .prompt{color:var(--lime)}
 <h2><span class="hash">//</span><span data-ru="Публикации" data-en="Publications">Публикации</span><span class="bar"></span></h2>
 
 <div class="year">2026</div>
+
+<div class="item" id="kib-2026-paper">
+  <h3 data-ru="Метод доказательного триажа предупреждений статического анализа на основе проверки свойств и инвариантов безопасности с использованием локальных языковых моделей" data-en="Evidence-Based Triage of Static Analysis Warnings by Checking Security Properties and Invariants with Local Language Models">Метод доказательного триажа предупреждений статического анализа на основе проверки свойств и инвариантов безопасности с использованием локальных языковых моделей</h3>
+  <p class="meta" data-ru="Туманов Ю. М. · Кибернетика и информационная безопасность (КИБ-2026) · М., НИЯУ МИФИ, 2026 · Т. 2, с. 16–17 · ISBN 978-5-7262-3309-3" data-en="Yury Tumanov · Cybernetics and Information Security (KIB 2026) · Moscow, MEPhI, 2026 · Vol. 2, pp. 16–17 · ISBN 978-5-7262-3309-3">Туманов Ю. М. · Кибернетика и информационная безопасность (КИБ-2026) · М., НИЯУ МИФИ, 2026 · Т. 2, с. 16–17 · ISBN 978-5-7262-3309-3</p>
+  <p class="desc" data-ru="На выборке из 104 предупреждений сочетание правил, локальной модели и проверки фактов позволило автоматически закрыть 70 предупреждений. В отдельном тесте система не закрыла ошибочно ни один из 29 известных дефектов." data-en="Combining rules, a local model and evidence checks automatically closed 70 of 104 alerts. In a separate test, the system did not dismiss any of the 29 known defects as false positives.">На выборке из 104 предупреждений сочетание правил, локальной модели и проверки фактов позволило автоматически закрыть 70 предупреждений. В отдельном тесте система не закрыла ошибочно ни один из 29 известных дефектов.</p>
+  <p class="filelinks">
+    <a href="https://kib.mephi.ru/assets/program/Trudy_KIB-2026_tom2.pdf#page=17" data-ru="Тезисы в сборнике (PDF)" data-en="Paper in proceedings (PDF)">Тезисы в сборнике (PDF)</a>
+    <a href="#kib-2026-mephi" data-ru="Доклад и видео" data-en="Talk and video">Доклад и видео</a>
+    <a href="assets/photos/kib-2026/programme.png" data-ru="Фрагмент программы (PNG)" data-en="Programme excerpt (PNG)">Фрагмент программы (PNG)</a>
+  </p>
+  <div class="kib-gallery kib-books" id="kib-2026-books">
+    <figure>
+      <a href="assets/photos/kib-2026/volumes.webp"><img src="assets/photos/kib-2026/volumes.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Программа КИБ-2026 и второй том сборника научных трудов на столе"></a>
+      <figcaption><span data-ru="Программа и том 2" data-en="Programme and vol. 2">Программа и том 2</span></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/volumes-cyberpunk.webp"><img src="assets/photos/kib-2026/volumes-cyberpunk.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="ИИ-иллюстрация. Отражение спикера на столе у сборника КИБ-2026"></a>
+      <figcaption><span data-ru="ИИ-иллюстрация" data-en="AI illustration">ИИ-иллюстрация</span></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/contents.webp"><img src="assets/photos/kib-2026/contents.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Открытый сборник научных трудов КИБ-2026, страницы оглавления"></a>
+      <figcaption><span data-ru="Оглавление" data-en="Contents">Оглавление</span></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/kib-2026/contents-cyberpunk.webp"><img src="assets/photos/kib-2026/contents-cyberpunk.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="ИИ-иллюстрация. Чтение сборника у окна"></a>
+      <figcaption><span data-ru="ИИ-иллюстрация" data-en="AI illustration">ИИ-иллюстрация</span></figcaption>
+    </figure>
+  </div>
+</div>
 
 <div class="item">
   <h3 data-ru="Искусственный интеллект в арсенале нарушителя: анализ новых вызовов информационной безопасности" data-en="Artificial intelligence in the adversary's arsenal: an analysis of new information-security challenges">Искусственный интеллект в арсенале нарушителя: анализ новых вызовов информационной безопасности</h3>
