@@ -262,16 +262,17 @@ footer .prompt{color:var(--lime)}
 /* Самара · съёмка организаторов */
 #pguti-2026-rostelecom{margin-top:22px;scroll-margin-top:24px}
 #pguti-2026-rostelecom h4{margin:0 0 12px;font:600 15px/1.5 var(--sans);color:var(--fg-bright)}
-.pguti-media,.pguti-stills{display:grid;gap:14px;align-items:start}
-.pguti-media{grid-template-columns:5fr 4fr}
-.pguti-stills{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
-.pguti-stills figure:first-child{grid-column:1/-1}
+.pguti-media,.pguti-stills,.pguti-pair{display:grid;gap:14px;align-items:start}
+.pguti-media{grid-template-columns:2fr 3fr}
+.pguti-stills,.pguti-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pguti-stills{grid-column:1/-1;gap:22px;scroll-margin-top:24px}
+.pguti-pair{gap:8px}
 .pguti-media figure{margin:0;min-width:0}
 .pguti-media :is(img,video){display:block;width:100%;height:auto;border:1px solid var(--line-hot)}
 .pguti-media :is(a:hover img,a:focus-visible img,video:focus-visible){border-color:var(--cyan)}
 .pguti-media figcaption{font:400 12px/1.5 var(--mono);color:var(--fg);margin-top:5px}
 .pguti-media figcaption a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:640px){.pguti-media{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pguti-media,.pguti-stills{grid-template-columns:minmax(0,1fr);gap:14px}}
 
 /* КИБ-2026 · кадры доклада, иллюстрации и сборник */
 #rostelecom-pguti-2026,#iscra-talks-2026,#kib-2026-mephi,#kib-2026-paper,#msr-concurrency-2012,#msr-summer-school-2011,#skolkovo-umnik-2011,.talk-gallery{scroll-margin-top:24px}
@@ -658,26 +659,38 @@ footer .prompt{color:var(--lime)}
     </figure>
   </div>
   <section id="pguti-2026-rostelecom" aria-labelledby="pguti-media-title">
-    <h4 id="pguti-media-title" data-ru="Видео и фото организаторов" data-en="Video and photos from the organisers">Видео и фото организаторов</h4>
+    <h4 id="pguti-media-title" data-ru="Съёмка организаторов и киберпанк-иллюстрации" data-en="Organisers’ footage, stage photo and cyberpunk art">Съёмка организаторов и киберпанк-иллюстрации</h4>
     <div class="pguti-media">
       <figure>
         <video controls playsinline preload="none" width="640" height="640" aria-labelledby="pguti-clip-caption"
           poster="assets/photos/samara-2026/rostelecom-poster.jpg" src="assets/video/pguti-2026-rostelecom.mp4"></video>
         <figcaption id="pguti-clip-caption"><a href="https://t.me/rostelecom_molodezh/947" data-ru="Видео «Ростелекома» в Telegram · 00:17" data-en="Rostelecom video on Telegram · 00:17">Видео «Ростелекома» в Telegram · 00:17</a></figcaption>
       </figure>
-      <div class="pguti-stills">
-        <figure>
-          <a href="assets/photos/samara-2026/pguti-stage.jpg"><img src="assets/photos/samara-2026/pguti-stage.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="Сцена ПГУТИ с афишей Дня «Ростелекома» 24 ноября"></a>
-          <figcaption><a href="https://disk.yandex.ru/d/JlTYLB4WYQVu4Q/IMG_8456.JPG" data-ru="Сцена перед докладом · фото ПГУТИ" data-en="Stage before the talk · PSUTI photo">Сцена перед докладом · фото ПГУТИ</a></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/photos/samara-2026/rostelecom-06.jpg"><img src="assets/photos/samara-2026/rostelecom-06.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Юрий Туманов слева от слайда об очереди предупреждений SAST"></a>
-          <figcaption data-ru="00:06 · Слайд № 7" data-en="00:06 · Slide 7">00:06 · Слайд № 7</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/photos/samara-2026/rostelecom-12.jpg"><img src="assets/photos/samara-2026/rostelecom-12.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Юрий Туманов в центре сцены перед аудиторией ПГУТИ"></a>
-          <figcaption data-ru="00:12 · Вид из зала" data-en="00:12 · Audience view">00:12 · Вид из зала</figcaption>
-        </figure>
+      <figure>
+        <a href="assets/photos/samara-2026/pguti-stage.jpg"><img src="assets/photos/samara-2026/pguti-stage.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="Сцена ПГУТИ с афишей Дня «Ростелекома» 24 ноября"></a>
+        <figcaption><a href="https://disk.yandex.ru/d/JlTYLB4WYQVu4Q/IMG_8456.JPG" data-ru="Сцена перед докладом · фото ПГУТИ" data-en="Stage before the talk · PSUTI photo">Сцена перед докладом · фото ПГУТИ</a></figcaption>
+      </figure>
+      <div class="pguti-stills" id="pguti-2026-art">
+        <div class="pguti-pair">
+          <figure>
+            <a href="assets/photos/samara-2026/rostelecom-06.jpg"><img src="assets/photos/samara-2026/rostelecom-06.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Юрий Туманов слева от слайда об очереди предупреждений SAST"></a>
+            <figcaption data-ru="00:06 · Слайд № 7" data-en="00:06 · Slide 7">00:06 · Слайд № 7</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/photos/samara-2026/rostelecom-06-cyberpunk.webp"><img src="assets/photos/samara-2026/rostelecom-06-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Киберпанк-иллюстрация по кадру 00:06. Спикер идёт по сцене на фоне неонового профиля и надписи «95%»"></a>
+            <figcaption data-ru="00:06 · ИИ-арт" data-en="00:06 · AI art">00:06 · ИИ-арт</figcaption>
+          </figure>
+        </div>
+        <div class="pguti-pair">
+          <figure>
+            <a href="assets/photos/samara-2026/rostelecom-12.jpg"><img src="assets/photos/samara-2026/rostelecom-12.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Юрий Туманов в центре сцены перед аудиторией ПГУТИ"></a>
+            <figcaption data-ru="00:12 · Из зала" data-en="00:12 · Wide shot">00:12 · Из зала</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/photos/samara-2026/rostelecom-12-cyberpunk.webp"><img src="assets/photos/samara-2026/rostelecom-12-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Киберпанк-иллюстрация по кадру 00:12. Спикер с микрофоном в центре сцены под розовыми и голубыми софитами"></a>
+            <figcaption data-ru="00:12 · ИИ-арт" data-en="00:12 · AI art">00:12 · ИИ-арт</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
