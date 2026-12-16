@@ -147,7 +147,7 @@ h3{font:600 17px/1.4 var(--sans);margin:0 0 6px;color:var(--fg-bright)}
 .filelinks a::before{content:"▸ ";color:var(--mag)}
 
 /* Фотографии доклада: полный кадр доступен по клику. */
-.talk-photos{display:grid;gap:18px;margin:0 0 30px}
+.talk-photos{display:grid;gap:18px;margin:16px 0 0;scroll-margin-top:24px}
 .talk-photo{margin:0;border:1px solid var(--line);background:var(--panel);overflow:hidden}
 .talk-photo a{display:block;overflow:hidden}
 .talk-photo a:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
@@ -217,9 +217,10 @@ footer .prompt{color:var(--lime)}
 .conference-media .venue-photo{object-fit:cover}
 .conference-media figcaption{font-size:12px;line-height:1.6;color:var(--dim);margin-top:8px}
 
+#rostelecom-pguti-2026 .video{max-width:100%;background:#10131f url("assets/photos/samara-2026/title-slide.jpg") center/cover}
 #iccc-2026 .video{max-width:100%;background:#10131f url("assets/photos/iccc-2026/title-slide.jpg") center/cover}
-#iccc-2026 .play{flex-direction:row;background:linear-gradient(transparent 65%,rgba(6,7,13,.95));align-items:flex-end;justify-content:flex-end;padding:20px}
-#iccc-2026 .play span{line-height:28px;color:#fff}
+:is(#iccc-2026,#rostelecom-pguti-2026) .play{flex-direction:row;background:linear-gradient(transparent 65%,rgba(6,7,13,.95));align-items:flex-end;justify-content:flex-end;padding:20px}
+:is(#iccc-2026,#rostelecom-pguti-2026) .play span{line-height:28px;color:#fff}
 .iccc-gallery{display:grid;grid-template-columns:9fr 9fr 8fr;gap:14px;margin-top:16px}
 .iccc-gallery figure{margin:0;min-width:0}
 .iccc-gallery img{display:block;width:100%;height:auto;border:1px solid var(--line-hot)}
@@ -229,11 +230,11 @@ footer .prompt{color:var(--lime)}
   .iccc-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .iccc-gallery figure:nth-child(4){grid-area:1/2}
   .iccc-gallery figure:nth-child(5){grid-area:2/2}
-  #iccc-2026 .play{padding:10px}
+  :is(#iccc-2026,#rostelecom-pguti-2026) .play{padding:10px}
 }
 
 /* КИБ-2026 · кадры доклада, иллюстрации и сборник */
-#kib-2026-mephi,#kib-2026-paper,.kib-gallery{scroll-margin-top:24px}
+#rostelecom-pguti-2026,#iscra-talks-2026,#kib-2026-mephi,#kib-2026-paper,.talk-gallery{scroll-margin-top:24px}
 #kib-2026-mephi .video{max-width:100%;background:#10131f url("assets/photos/kib-2026/opening.webp") 104% center/auto 108% no-repeat}
 #kib-2026-mephi .play{align-items:flex-start;gap:0;padding:5%;text-align:left;text-transform:none;
   background:linear-gradient(90deg,#10131f 44%,rgba(16,19,31,.85) 48%,transparent 68%)}
@@ -244,17 +245,17 @@ footer .prompt{color:var(--lime)}
 #kib-2026-mephi .play .kib-watch{display:flex;align-items:center;gap:9px;color:#fff;font-size:clamp(10px,1.75vw,14px);letter-spacing:0}
 #kib-2026-mephi .kib-watch::before{content:"";border-left:1em solid #ff2d95;border-block:.65em solid transparent}
 #kib-2026-mephi .play:focus-visible{outline:2px solid var(--cyan);outline-offset:-6px}
-.kib-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.talk-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .kib-books{grid-template-columns:16fr 16fr 9fr 9fr}
-.kib-gallery figure{min-width:0;margin:0}
-.kib-gallery img{display:block;width:100%;height:auto;border:1px solid var(--line-hot)}
-.kib-gallery a:is(:hover,:focus-visible) img{border-color:var(--cyan)}
-.kib-gallery figcaption{font:400 12px/1.5 var(--mono);margin-top:5px}
-.kib-gallery figcaption a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+.talk-gallery figure{min-width:0;margin:0}
+.talk-gallery img{display:block;width:100%;height:auto;border:1px solid var(--line-hot)}
+.talk-gallery a:is(:hover,:focus-visible) img{border-color:var(--cyan)}
+.talk-gallery figcaption{font:400 12px/1.5 var(--mono);margin-top:5px}
+.talk-gallery figcaption a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){
-  .kib-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  #kib-2026-mephi-gallery figure:nth-child(4){grid-area:1/2}
-  #kib-2026-mephi-gallery figure:nth-child(5){grid-area:2/2}
+  .talk-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .talk-gallery:not(.kib-books) figure:nth-child(4){grid-area:1/2}
+  .talk-gallery:not(.kib-books) figure:nth-child(5){grid-area:2/2}
 }
 
 .speaker-comment{margin:20px 0;padding:16px 18px;border:1px solid var(--line-hot);background:var(--panel)}
@@ -451,21 +452,6 @@ footer .prompt{color:var(--lime)}
 </section>
 
 <h2><span class="hash">//</span><span data-ru="Выступления" data-en="Talks">Выступления</span><span class="bar"></span></h2>
-<div class="talk-photos" id="talk-photos">
-  <figure class="talk-photo">
-    <a href="assets/photos/iscra-talks-stage.png" aria-label="ISCRA Talks: открыть полное фото со сцены / open full stage photo">
-      <img src="assets/photos/iscra-talks-stage.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Юрий Туманов с микрофоном на сцене ISCRA Talks / Yuriy Tumanov speaking at ISCRA Talks">
-    </a>
-    <figcaption data-ru="ISCRA Talks · на сцене · фото: @romanpnn" data-en="ISCRA Talks · on stage · photo: @romanpnn">ISCRA Talks · на сцене · фото: @romanpnn</figcaption>
-  </figure>
-  <figure class="talk-photo secondary">
-    <a href="assets/photos/iscra-talks-audience.png" aria-label="ISCRA Talks: открыть полное фото из зала / open full audience-view photo">
-      <img src="assets/photos/iscra-talks-audience.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Выступление Юрия Туманова на ISCRA Talks, вид из зала / Yuriy Tumanov at ISCRA Talks, audience view">
-    </a>
-    <figcaption data-ru="ISCRA Talks · кадр из зала · фото: @romanpnn" data-en="ISCRA Talks · audience view · photo: @romanpnn">ISCRA Talks · кадр из зала · фото: @romanpnn</figcaption>
-  </figure>
-</div>
-
 <div class="year">2026</div>
 
 <div class="item" id="iccc-2026">
@@ -527,7 +513,7 @@ footer .prompt{color:var(--lime)}
       <span class="kib-watch" data-ru="Смотреть доклад" data-en="Play talk">Смотреть доклад</span>
     </button>
   </div>
-  <div class="kib-gallery" id="kib-2026-mephi-gallery">
+  <div class="talk-gallery" id="kib-2026-mephi-gallery">
     <figure>
       <a href="assets/photos/kib-2026/opening.webp"><img src="assets/photos/kib-2026/opening.webp" width="800" height="800" loading="lazy" decoding="async" alt="Юрий Туманов у первого слайда в аудитории К-312"></a>
       <figcaption><a href="https://www.youtube.com/watch?v=_ccl3NrUb_Q&amp;t=15s" data-ru="00:15 · Начало доклада" data-en="00:15 · Opening">00:15 · Начало доклада</a></figcaption>
@@ -555,6 +541,49 @@ footer .prompt{color:var(--lime)}
   </div>
 </div>
 
+<div class="item" id="rostelecom-pguti-2026">
+  <h3 data-ru="ИИ в ИБ: всё есть яд и всё есть лекарство" data-en="AI in information security: everything is poison, everything is medicine">ИИ в ИБ: всё есть яд и всё есть лекарство</h3>
+  <p class="meta" data-ru="День «Ростелекома» в ПГУТИ · Самара · 24 ноября 2026 · очный доклад" data-en="Rostelecom Day at PSUTI · Samara · 24 November 2026 · in-person talk">День «Ростелекома» в ПГУТИ · Самара · 24 ноября 2026 · очный доклад</p>
+  <p class="desc" data-ru="Как понять, какие предупреждения статического анализатора требуют внимания? На примере ZeroFalse показываю, как проверить выводы локальной языковой модели по коду и когда передать решение специалисту. В эксперименте удалось автоматически разобрать 55,5 % из 2 546 предупреждений." data-en="Which static analysis alerts need human review? I use ZeroFalse to show how to check a local language model’s conclusions against the code and when to involve a specialist. In our experiment, the system triaged 55.5% of 2,546 alerts automatically.">Как понять, какие предупреждения статического анализатора требуют внимания? На примере ZeroFalse показываю, как проверить выводы локальной языковой модели по коду и когда передать решение специалисту. В эксперименте удалось автоматически разобрать 55,5 % из 2 546 предупреждений.</p>
+  <p class="filelinks">
+    <a href="https://www.youtube.com/watch?v=VQJUQZAnpt8" data-ru="Запись на YouTube" data-en="Watch on YouTube">Запись на YouTube</a>
+    <a href="slides/Tumanov_AI_IB_PGUTI_2026.pdf" data-ru="Слайды (PDF)" data-en="Slides (PDF)">Слайды (PDF)</a>
+    <a href="https://t.me/rostelecom_molodezh/948" data-ru="Доклад в отчёте организатора" data-en="Talk in the organiser’s recap">Доклад в отчёте организатора</a>
+    <a href="https://www.company.rt.ru/press/REGIONALNEWS/d480654/" data-ru="Итоги Дня «Ростелекома»" data-en="Rostelecom Day recap">Итоги Дня «Ростелекома»</a>
+  </p>
+  <div class="video" data-src="https://www.youtube-nocookie.com/embed/VQJUQZAnpt8?autoplay=1">
+    <button class="play" type="button">
+      <span data-ru="Смотреть · 21:05" data-en="Play · 21:05">Смотреть · 21:05</span>
+    </button>
+  </div>
+  <div class="talk-gallery" id="rostelecom-pguti-2026-gallery">
+    <figure>
+      <a href="assets/photos/samara-2026/opening.webp"><img src="assets/photos/samara-2026/opening.webp" width="930" height="930" loading="lazy" decoding="async" alt="Юрий Туманов у титульного слайда в ПГУТИ"></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=VQJUQZAnpt8&amp;t=63s" data-ru="01:03 · Начало доклада" data-en="01:03 · Opening">01:03 · Начало доклада</a></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/samara-2026/cwe-cve.webp"><img src="assets/photos/samara-2026/cwe-cve.webp" width="896" height="896" loading="lazy" decoding="async" alt="Выступление в Самаре, слайд о различиях CWE и CVE"></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=VQJUQZAnpt8&amp;t=241s" data-ru="04:01 · CWE и CVE" data-en="04:01 · CWE and CVE">04:01 · CWE и CVE</a></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/samara-2026/questions.webp"><img src="assets/photos/samara-2026/questions.webp" width="620" height="620" loading="lazy" decoding="async" alt="Юрий Туманов слушает вопрос из зала"></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=VQJUQZAnpt8&amp;t=1214s" data-ru="20:14 · Вопросы из зала" data-en="20:14 · Audience Q&amp;A">20:14 · Вопросы из зала</a></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/samara-2026/opening-cyberpunk.webp"><img src="assets/photos/samara-2026/opening-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="ИИ-иллюстрация · Спикер на сцене рядом со светящимся кубом"></a>
+      <figcaption data-ru="ИИ-иллюстрация · 01:03" data-en="AI illustration · 01:03">ИИ-иллюстрация · 01:03</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/samara-2026/cwe-cve-cyberpunk.webp"><img src="assets/photos/samara-2026/cwe-cve-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="ИИ-иллюстрация · Спикер указывает на две неоновые схемы"></a>
+      <figcaption data-ru="ИИ-иллюстрация · 04:01" data-en="AI illustration · 04:01">ИИ-иллюстрация · 04:01</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/samara-2026/questions-cyberpunk.webp"><img src="assets/photos/samara-2026/questions-cyberpunk.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="ИИ-иллюстрация · Портрет спикера с микрофоном под светом софитов"></a>
+      <figcaption data-ru="ИИ-иллюстрация · 20:14" data-en="AI illustration · 20:14">ИИ-иллюстрация · 20:14</figcaption>
+    </figure>
+  </div>
+</div>
+
 <div class="item" id="ccci-2026">
   <h3>Evidence-Gated SAST Triage with Small Local LLMs: A ZeroFalse-Inspired Precision-First Pipeline</h3>
   <p class="meta" data-ru="IEEE CCCI 2026 · Cybersecurity 1 · 17 октября 2026 · Шанхай, Китай · доклад по видеосвязи из Шанхая" data-en="IEEE CCCI 2026 · Cybersecurity 1 · 17 October 2026 · Shanghai, China · presented by video link from Shanghai">IEEE CCCI 2026 · Cybersecurity 1 · 17 октября 2026 · Шанхай, Китай · доклад по видеосвязи из Шанхая</p>
@@ -575,7 +604,7 @@ footer .prompt{color:var(--lime)}
 </div>
 
 
-<div class="item">
+<div class="item" id="iscra-talks-2026">
   <h3 data-ru="Не все дефекты одинаковы: как структура SAST-находки ломает LLM-триаж" data-en="Not all defects are alike: how the structure of a SAST finding breaks LLM triage">Не все дефекты одинаковы: как структура SAST-находки ломает LLM-триаж</h3>
   <p class="meta">ISCRA Talks 2026 · <span data-ru="зал «Квант» · 19 сентября 2026, Конгресс-холл МГТУ им. Н. Э. Баумана, Москва" data-en="Kvant hall · 19 September 2026, Bauman Moscow State Technical University congress hall, Moscow">зал «Квант» · 19 сентября 2026, Конгресс-холл МГТУ им. Н. Э. Баумана, Москва</span></p>
   <p class="desc" data-ru="Срабатывания SAST делятся на два типа по форме доказательства: property — нарушение факта в одной точке кода, trace — путь данных от источника к опасной операции. Один универсальный вопрос «покажи путь атаки» на эксперименте из 38 классов дефектов похоронил 140 из 363 реальных уязвимостей. В докладе — роутер по структуре доказательства, семь подтипов property-сработок, evidence-gate и экзамен против 2 546 решений людей." data-en="SAST findings split into two kinds by the shape of their proof: property — a fact violated at a single point in the code, trace — a data path from source to sink. One universal question, &quot;show me the attack path&quot;, buried 140 of 363 real vulnerabilities across 38 defect classes. The talk covers the router over proof structure, the seven property subtypes, the evidence gate, and an exam against 2,546 human decisions.">Срабатывания SAST делятся на два типа по форме доказательства: property — нарушение факта в одной точке кода, trace — путь данных от источника к опасной операции. Один универсальный вопрос «покажи путь атаки» на эксперименте из 38 классов дефектов похоронил 140 из 363 реальных уязвимостей. В докладе — роутер по структуре доказательства, семь подтипов property-сработок, evidence-gate и экзамен против 2 546 решений людей.</p>
@@ -583,6 +612,20 @@ footer .prompt{color:var(--lime)}
     <a href="slides/Tumanov_ZeroFalse_ISCRA_2026.pdf" data-ru="Презентация (PDF)" data-en="Slides (PDF)">Презентация (PDF)</a>
     <a href="https://iscra-talks.ru/#tracks" data-ru="Программа конференции" data-en="Conference programme">Программа конференции</a>
   </p>
+  <div class="talk-photos" id="talk-photos">
+    <figure class="talk-photo">
+      <a href="assets/photos/iscra-talks-stage.png" aria-label="ISCRA Talks: открыть полное фото со сцены / open full stage photo">
+        <img src="assets/photos/iscra-talks-stage.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Юрий Туманов с микрофоном на сцене ISCRA Talks / Yuriy Tumanov speaking at ISCRA Talks">
+      </a>
+      <figcaption data-ru="ISCRA Talks · на сцене · фото: @romanpnn" data-en="ISCRA Talks · on stage · photo: @romanpnn">ISCRA Talks · на сцене · фото: @romanpnn</figcaption>
+    </figure>
+    <figure class="talk-photo secondary">
+      <a href="assets/photos/iscra-talks-audience.png" aria-label="ISCRA Talks: открыть полное фото из зала / open full audience-view photo">
+        <img src="assets/photos/iscra-talks-audience.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Выступление Юрия Туманова на ISCRA Talks, вид из зала / Yuriy Tumanov at ISCRA Talks, audience view">
+      </a>
+      <figcaption data-ru="ISCRA Talks · кадр из зала · фото: @romanpnn" data-en="ISCRA Talks · audience view · photo: @romanpnn">ISCRA Talks · кадр из зала · фото: @romanpnn</figcaption>
+    </figure>
+  </div>
 </div>
 
 <div class="item" id="offzone-2026">
@@ -718,7 +761,7 @@ footer .prompt{color:var(--lime)}
     <a href="#kib-2026-mephi" data-ru="Доклад и видео" data-en="Talk and video">Доклад и видео</a>
     <a href="assets/photos/kib-2026/programme.png" data-ru="Фрагмент программы (PNG)" data-en="Programme excerpt (PNG)">Фрагмент программы (PNG)</a>
   </p>
-  <div class="kib-gallery kib-books" id="kib-2026-books">
+  <div class="talk-gallery kib-books" id="kib-2026-books">
     <figure>
       <a href="assets/photos/kib-2026/volumes.webp"><img src="assets/photos/kib-2026/volumes.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Программа КИБ-2026 и второй том сборника научных трудов на столе"></a>
       <figcaption><span data-ru="Программа и том 2" data-en="Programme and vol. 2">Программа и том 2</span></figcaption>
