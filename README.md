@@ -35,6 +35,24 @@ git add -A && git commit -m "обновил портфолио" && git push
 Полный реестр (включая поданные и неотобранные заявки) ведётся отдельно в репозитории
 [tumanov-portfolio](https://github.com/Eljees/tumanov-portfolio).
 
+<a id="github-activity"></a>
+## Как считаем вклад в открытый код
+
+[Снимок данных](oss-stats.json) содержит даты периода и время проверки в UTC. У показателей разный охват.
+
+- **Pull requests.** [Публичные PR Eljees в сторонних репозиториях](https://github.com/search?q=is%3Apr+author%3AEljees+-user%3AEljees+is%3Apublic&type=pullrequests). За последние 12 месяцев считаем PR по дате слияния. Отдельно показываем текущее число открытых PR, число закрытых без слияния и общее количество PR за всё время. Каждый репозиторий с принятым PR считается одним проектом.
+- **Коммиты.** За 12 месяцев суммируем коммиты, которые GitHub [засчитал в профиле](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference) в публичных репозиториях. Берём только строки с видимостью `PUBLIC` из `commitContributionsByRepository`. Учитываются и собственные, и сторонние проекты.
+- **Пуши.** За 12 месяцев считаем события `push` и `force_push` пользователя Eljees в [журналах активности](https://docs.github.com/en/rest/repos/repos#list-repository-activities) его публичных репозиториев, включая форки. Создание веток и слияния PR учитываются GitHub отдельно и в эту сумму не входят. Число пушей может отличаться от числа коммитов.
+
+Для проверки нужны PowerShell 7, Python 3.9+ и авторизованный GitHub CLI. Скрипт ожидает соседний каталог `tumanov-portfolio` для записи реестра.
+
+```powershell
+pwsh -File ./tools/update-oss-stats.ps1 -VerifyOnly
+pwsh -File ./tools/update-oss-stats.ps1 -WriteOnly
+```
+
+Первая команда только сверяет данные. Вторая обновляет файлы сайта и реестра локально. Без этих параметров скрипт также выполняет commit и push в обоих репозиториях. Профиль GitHub обновляется отдельно.
+
 ## Где ещё
 
 - Реестр публикаций и выступлений — https://github.com/Eljees/tumanov-portfolio

@@ -10,11 +10,13 @@
 
     Запуск вручную:  pwsh -File .\tools\update-oss-stats.ps1
     Используется GitHub CLI с существующей авторизованной сессией.
+    Коммиты и пуши собирает github_activity.py (Python 3.9+).
     Проверка без записи и публикации: -VerifyOnly.
+    Обновление файлов без коммита и отправки: -WriteOnly.
     Полнота страниц и независимые счётчики проверяются до изменения файлов.
 #>
 
-param([switch]$VerifyOnly)
+param([switch]$VerifyOnly, [switch]$WriteOnly)
 
 $ErrorActionPreference = 'Stop'
 $Author = 'Eljees'
@@ -87,18 +89,30 @@ if ($actualMerged -ne $merged -or $actualOpen -ne $open -or $actualClosed -ne $c
 }
 $projects = $mergedRepos.Count; $touched = $repos.Count
 Log "смерджено всего $merged, за 12 месяцев $mergedYear, открыто $open, закрыто без merge $closed; проектов $projects, репозиториев $touched"
+$activityRaw = & python (Join-Path $PSScriptRoot 'github_activity.py') $periodStart
+if ($LASTEXITCODE -ne 0) { throw 'GitHub activity incomplete; no statistics will be published' }
+$activity = $activityRaw | ConvertFrom-Json -AsHashtable
+if ($activity.as_of_utc -is [datetime]) {
+  $activity.as_of_utc = $activity.as_of_utc.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+}
+Log "коммитов $($activity.commit_contributions), пушей $($activity.pushes)"
 if ($VerifyOnly) {
-  [ordered]@{ merged=$merged; merged_12_months=$mergedYear; open=$open; closed_unmerged=$closed; total=$total; projects=$projects; repos=$touched; updated_iso=$isoDate; period_start=$periodStart } | ConvertTo-Json
+  [ordered]@{ merged=$merged; merged_12_months=$mergedYear; open=$open; closed_unmerged=$closed; total=$total; projects=$projects; repos=$touched; updated_iso=$isoDate; period_start=$periodStart; activity=$activity } | ConvertTo-Json
   exit 0
 }
 
 # ── 1. index.html ───────────────────────────────────────────────
 $indexPath = Join-Path $SiteRoot 'index.html'
 $html = Get-Content -Path $indexPath -Raw -Encoding utf8
-$html = [regex]::Replace($html, '(?<=<b id="oss-merged">)\d+(?=</b>)',   [string]$mergedYear)
-$html = [regex]::Replace($html, '(?<=<b id="oss-open">)\d+(?=</b>)',     [string]$open)
-$html = [regex]::Replace($html, '(?<=<b id="oss-projects">)\d+(?=</b>)', [string]$projects)
-$html = [regex]::Replace($html, '(?<=<b id="oss-repos">)\d+(?=</b>)',    [string]$touched)
+$numbers = @{
+  merged=$mergedYear; open=$open; projects=$projects; repos=$touched
+  total=$total; closed=$closed; commits=$activity.commit_contributions; pushes=$activity.pushes
+}
+foreach ($key in $numbers.Keys) {
+  $pattern = '(?<=<b id="oss-{0}">)\d+(?=</b>)' -f $key
+  if ([regex]::Matches($html, $pattern).Count -ne 1) { throw "Missing or duplicate counter: $key" }
+  $html = [regex]::Replace($html, $pattern, [string]$numbers[$key])
+}
 $html = [regex]::Replace($html, '(?<=<span id="oss-updated">)[^<]*(?=</span>)', $today)
 $html = [regex]::Replace($html, '(?<=<span id="site-updated">)[^<]*(?=</span>)', $today)
 $mergedWindowUrl = 'https://github.com/search?q={0}&amp;type=pullrequests' -f [uri]::EscapeDataString($windowQuery)
@@ -123,8 +137,9 @@ $stats = [ordered]@{
   repos           = $touched
   updated         = $today
   updated_iso     = $isoDate
+  activity        = $activity
 }
-Save-Utf8 $jsonPath (($stats | ConvertTo-Json) + "`n")
+Save-Utf8 $jsonPath ((($stats | ConvertTo-Json) + "`n").Replace("`r`n", "`n"))
 
 # ── 1c. sitemap.xml — дата последнего изменения страницы ────────
 $sitemapPath = Join-Path $SiteRoot 'sitemap.xml'
@@ -136,8 +151,8 @@ if (Test-Path $sitemapPath) {
 
 # ── 2. oss.yaml ─────────────────────────────────────────────────
 $sb = [System.Text.StringBuilder]::new()
-[void]$sb.AppendLine('# Вклад в открытый код. Обновляется скриптом tools/update-oss-stats.ps1 раз в неделю.')
-[void]$sb.AppendLine('# Источник: публичный поиск GitHub по author:Eljees, исключая собственные репозитории (-user:Eljees).')
+[void]$sb.AppendLine('# Вклад в открытый код. Источник и методика: https://github.com/Eljees/eljees.github.io#github-activity')
+[void]$sb.AppendLine('# counts: только публичные PR автора Eljees вне собственных репозиториев.')
 [void]$sb.AppendLine("author: $Author")
 [void]$sb.AppendLine("updated: `"$isoDate`"")
 [void]$sb.AppendLine("period_start: `"$periodStart`"")
@@ -155,17 +170,28 @@ $sb = [System.Text.StringBuilder]::new()
 [void]$sb.AppendLine("  open: `"$baseQuery is:open`"")
 [void]$sb.AppendLine("  merged_12_months: `"$windowQuery`"")
 [void]$sb.AppendLine("  closed_unmerged: `"$baseQuery is:closed is:unmerged`"")
+[void]$sb.AppendLine('# Коммиты в публичных репозиториях и пуши в публичные репозитории Eljees за 12 месяцев.')
+[void]$sb.AppendLine('activity:')
+foreach ($entry in $activity.GetEnumerator()) {
+  $value = $entry.Value | ConvertTo-Json -Compress
+  [void]$sb.AppendLine("  $($entry.Key): $value")
+}
 [void]$sb.AppendLine('projects_with_merged:')
 foreach ($k in ($mergedRepos.Keys | Sort-Object)) { [void]$sb.AppendLine("  - $k") }
-Save-Utf8 (Join-Path $RepoRoot 'oss.yaml') $sb.ToString()
+Save-Utf8 (Join-Path $RepoRoot 'oss.yaml') ($sb.ToString().Replace("`r`n", "`n"))
 
 # ── 3. portfolio.md, блок между маркерами ───────────────────────
 $mdPath = Join-Path $RepoRoot 'portfolio.md'
 $md = Get-Content -Path $mdPath -Raw -Encoding utf8
-$statLine = "**$mergedYear** публичных PR приняты в сторонние репозитории за последние 12 месяцев ($periodStart — $isoDate); **$open** PR открыты. За всё время: принятые патчи в **$projects** проектах, всего затронуто **$touched** репозиториев; **$closed** PR закрыты без merge. Данные на **$today**."
+$statLine = @"
+За 12 месяцев ($periodStart — $isoDate) в сторонние проекты принято **$mergedYear PR**. За тот же период GitHub учёл **$($activity.commit_contributions) коммитов** в публичных репозиториях. В публичных репозиториях Eljees, включая форки, зафиксировано **$($activity.pushes) пушей**.
+
+На **$today** всего отправлено **$total** публичных PR в сторонние репозитории. Принято **$merged**, открыто **$open**, закрыто без слияния **$closed**. Хотя бы один PR принят в **$projects** из **$touched** репозиториев.
+"@
 $md = [regex]::Replace($md, '(?s)(?<=<!-- OSS-STATS -->\r?\n).*?(?=\r?\n<!-- /OSS-STATS -->)', $statLine)
 $md = [regex]::Replace($md, '(?m)^Актуально на .*$', ("Актуально на {0} · As of {1}" -f $today, $isoDate))
-Save-Utf8 $mdPath $md
+Save-Utf8 $mdPath ($md.Replace("`r`n", "`n"))
+if ($WriteOnly) { return }
 
 # ── 4. коммит и пуш ─────────────────────────────────────────────
 # git пишет предупреждения и прогресс в stderr; при ErrorActionPreference=Stop

@@ -1,14 +1,23 @@
 {
-  "merged": 139,
-  "merged_12_months": 139,
-  "open": 117,
-  "closed_unmerged": 41,
-  "total": 297,
-  "projects": 66,
-  "repos": 133,
-  "updated": "15.11.2026",
-  "updated_iso": "2026-11-15",
-  "period_start": "2025-11-15",
-  "period_end": "2026-11-15",
-  "scope": "Public PRs authored by Eljees in repositories owned by others"
+  "merged": 146,
+  "merged_12_months": 146,
+  "period_start": "2025-12-16",
+  "period_end": "2026-12-16",
+  "scope": "Public PRs authored by Eljees in repositories owned by others",
+  "open": 107,
+  "closed_unmerged": 45,
+  "total": 298,
+  "projects": 68,
+  "repos": 134,
+  "updated": "16.12.2026",
+  "updated_iso": "2026-12-16",
+  "activity": {
+    "as_of_utc": "2026-12-16T11:52:36Z",
+    "commit_contributions": 276,
+    "commit_repositories": 70,
+    "pushes": 458,
+    "force_pushes": 96,
+    "push_repositories": 98,
+    "public_repositories_checked": 154
+  }
 }
