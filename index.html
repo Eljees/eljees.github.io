@@ -217,6 +217,21 @@ footer .prompt{color:var(--lime)}
 .conference-media .venue-photo{object-fit:cover}
 .conference-media figcaption{font-size:12px;line-height:1.6;color:var(--dim);margin-top:8px}
 
+#iccc-2026 .video{max-width:100%;background:#10131f url("assets/photos/iccc-2026/title-slide.jpg") center/cover}
+#iccc-2026 .play{flex-direction:row;background:linear-gradient(transparent 65%,rgba(6,7,13,.95));align-items:flex-end;justify-content:flex-end;padding:20px}
+#iccc-2026 .play span{line-height:28px;color:#fff}
+.iccc-gallery{display:grid;grid-template-columns:9fr 9fr 8fr;gap:14px;margin-top:16px}
+.iccc-gallery figure{margin:0;min-width:0}
+.iccc-gallery img{display:block;width:100%;height:auto;border:1px solid var(--line-hot)}
+.iccc-gallery a:is(:hover,:focus-visible) img{border-color:var(--cyan)}
+.iccc-gallery figcaption{font:400 12px/1.5 var(--mono);margin-top:5px}
+@media(max-width:640px){
+  .iccc-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .iccc-gallery figure:nth-child(4){grid-area:1/2}
+  .iccc-gallery figure:nth-child(5){grid-area:2/2}
+  #iccc-2026 .play{padding:10px}
+}
+
 .speaker-comment{margin:20px 0;padding:16px 18px;border:1px solid var(--line-hot);background:var(--panel)}
 .speaker-comment summary{cursor:pointer;color:var(--cyan);font-size:14px;font-weight:600;line-height:1.6}
 .speaker-comment summary::marker{color:var(--mag)}
@@ -394,6 +409,48 @@ footer .prompt{color:var(--lime)}
 </div>
 
 <div class="year">2026</div>
+
+<div class="item" id="iccc-2026">
+  <h3>Evidence-Anchored LLM Triage for Static Application Security Testing in CI/CD Pipelines</h3>
+  <p class="meta" data-ru="IEEE ICCC 2026 · Чэнду, Китай · 12 декабря 2026 · очный доклад · Oral Session 2 · IC012" data-en="IEEE ICCC 2026 · Chengdu, China · 12 December 2026 · in-person talk · Oral Session 2 · IC012">IEEE ICCC 2026 · Чэнду, Китай · 12 декабря 2026 · очный доклад · Oral Session 2 · IC012</p>
+  <p class="desc" data-ru="Когда языковой модели стоит оставить предупреждение SAST на проверку специалисту? На примере 746 предупреждений показываю, где выводы модели и эксперта расходятся и какие факты из кода или конфигурации помогают проверить решение." data-en="When should a language model leave a SAST alert for a human reviewer? Using 746 alerts, I show where the model and an expert disagree and how to check a verdict against code or configuration.">Когда языковой модели стоит оставить предупреждение SAST на проверку специалисту? На примере 746 предупреждений показываю, где выводы модели и эксперта расходятся и какие факты из кода или конфигурации помогают проверить решение.</p>
+  <p class="filelinks">
+    <a href="https://www.youtube.com/watch?v=9fNWCXnYSmU" data-ru="Запись на YouTube" data-en="Watch on YouTube">Запись на YouTube</a>
+    <a href="slides/ICCC_2026_IC012_Tumanov.pdf" data-ru="Слайды (PDF)" data-en="Slides (PDF)">Слайды (PDF)</a>
+    <a href="https://www.iccc.org/program.html" data-ru="Расписание конференции" data-en="Conference schedule">Расписание конференции</a>
+  </p>
+  <div class="video" data-src="https://www.youtube-nocookie.com/embed/9fNWCXnYSmU?autoplay=1">
+    <button class="play" type="button">
+      <span data-ru="Смотреть · 12:13" data-en="Play · 12:13">Смотреть · 12:13</span>
+    </button>
+  </div>
+  <div class="iccc-gallery" id="iccc-2026-gallery">
+    <figure>
+      <a href="assets/photos/iccc-2026/talk.webp"><img src="assets/photos/iccc-2026/talk.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Юрий Туманов у экрана с первым слайдом IC012 / Yury Tumanov presenting IC012"></a>
+      <figcaption data-ru="Доклад · зал Yuerong" data-en="Talk · Yuerong Hall">Доклад · зал Yuerong</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/iccc-2026/portrait.webp"><img src="assets/photos/iccc-2026/portrait.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Юрий Туманов в зале конференции / Yury Tumanov in the audience"></a>
+      <figcaption data-ru="В зале конференции" data-en="In the audience">В зале конференции</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/iccc-2026/backdrop.webp"><img src="assets/photos/iccc-2026/backdrop.webp" width="1280" height="960" loading="lazy" decoding="async" alt="У баннера IEEE ICCC 2026 в Чэнду / At the IEEE ICCC 2026 backdrop in Chengdu"></a>
+      <figcaption data-ru="Чэнду · IEEE ICCC 2026" data-en="Chengdu · IEEE ICCC 2026">Чэнду · IEEE ICCC 2026</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/iccc-2026/talk-cyberpunk.webp"><img src="assets/photos/iccc-2026/talk-cyberpunk.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Киберпанк-иллюстрация по фото доклада / Cyberpunk illustration of the talk"></a>
+      <figcaption data-ru="Доклад · ИИ-иллюстрация" data-en="Talk · AI illustration">Доклад · ИИ-иллюстрация</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/iccc-2026/portrait-cyberpunk.webp"><img src="assets/photos/iccc-2026/portrait-cyberpunk.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Киберпанк-портрет в зале / Cyberpunk portrait in the conference room"></a>
+      <figcaption data-ru="Портрет · ИИ-иллюстрация" data-en="Portrait · AI illustration">Портрет · ИИ-иллюстрация</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/photos/iccc-2026/backdrop-cyberpunk.webp"><img src="assets/photos/iccc-2026/backdrop-cyberpunk.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Киберпанк-иллюстрация с неоновым силуэтом Чэнду / Cyberpunk illustration with the neon skyline of Chengdu"></a>
+      <figcaption data-ru="Чэнду · ИИ-иллюстрация" data-en="Chengdu · AI illustration">Чэнду · ИИ-иллюстрация</figcaption>
+    </figure>
+  </div>
+</div>
 
 <div class="item" id="ccci-2026">
   <h3>Evidence-Gated SAST Triage with Small Local LLMs: A ZeroFalse-Inspired Precision-First Pipeline</h3>
@@ -684,7 +741,7 @@ footer .prompt{color:var(--lime)}
 </ul>
 
 <footer>
-  <span class="prompt">$</span> <span data-ru="обновлено" data-en="updated">обновлено</span> <span id="site-updated">15.11.2026</span> ·
+  <span class="prompt">$</span> <span data-ru="обновлено" data-en="updated">обновлено</span> <span id="site-updated">16.12.2026</span> ·
   <a href="https://github.com/Eljees/eljees.github.io">source</a> ·
   <span data-ru="также доступно через" data-en="also reachable via">также доступно через</span> <a href="https://314hell.github.io/">314hell.github.io</a>
 </footer>
