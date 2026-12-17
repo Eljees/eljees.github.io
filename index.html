@@ -326,6 +326,18 @@ footer .prompt{color:var(--lime)}
 .press-story blockquote{margin:0;font:500 clamp(15px,2vw,17px)/1.55 var(--mono);color:var(--cyan-soft)}
 .press-story figcaption{margin:6px 0 0}
 .press-story .filelinks a{line-height:1.5}
+.press-story + .press-story{margin-top:36px}
+.press-intro{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:20px;margin:16px 0;align-items:start}
+.press-intro .desc{margin-top:0}
+.press-story .press-photo{margin:0;padding:0;background:none;border:0}
+.press-photo a,.press-photo img{display:block}
+.press-photo img{width:100%;height:auto;border:1px solid var(--line-hot)}
+.press-photo a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.press-story .speaker-comment{margin:12px 0 0;padding:10px 16px}
+.press-story .speaker-comment p{max-width:72ch;margin:14px 0}
+.press-story .speaker-comment blockquote{font:inherit;color:var(--cyan-soft);margin:16px 0;border-left:2px solid var(--mag);padding-left:16px}
+html:lang(ru) .press-text[lang="en"],html:lang(en) .press-text[lang="ru"]{display:none}
+@media(max-width:650px){.press-intro{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
 <body>
@@ -509,6 +521,82 @@ footer .prompt{color:var(--lime)}
 
 <section aria-labelledby="press">
   <h2 id="press"><span class="hash">//</span><span data-ru="В фокусе медиа" data-en="In the media">В фокусе медиа</span><span class="bar"></span></h2>
+  <article class="press-story" id="rt-portal-iccc-2026">
+    <p class="byline meta">
+      <strong data-ru="Внутренний портал Ростелекома" data-en="Rostelecom internal portal">Внутренний портал Ростелекома</strong>
+      <time datetime="2026-12-16" data-ru="16 декабря 2026" data-en="16 December 2026">16 декабря 2026</time>
+      <span data-ru="Новости инфобеза" data-en="Information security news">Новости инфобеза</span>
+    </p>
+    <h3 data-ru="Эксперт ИБ выступил на конференции по компьютерным наукам и коммуникациям в Китае" data-en="Information security expert speaks at a conference on computers and communications in China">Эксперт ИБ выступил на конференции по компьютерным наукам и коммуникациям в Китае</h3>
+    <div class="press-intro">
+      <figure class="press-photo">
+        <a href="assets/photos/press/iccc-2026-chengdu.jpg"><img src="assets/photos/press/iccc-2026-chengdu.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Юрий Туманов у экрана со слайдом о проверке предупреждений SAST / Yury Tumanov presenting a slide on SAST alert review"></a>
+        <figcaption class="meta" data-ru="Юрий Туманов на IEEE ICCC 2026 в Чэнду" data-en="Yury Tumanov at IEEE ICCC 2026 in Chengdu">Юрий Туманов на IEEE ICCC 2026 в Чэнду</figcaption>
+      </figure>
+      <div>
+        <p class="desc" data-ru="Сколько времени экономит языковая модель и сколько уязвимостей она пропускает? На IEEE ICCC в Чэнду Юрий Туманов предложил сравнить, как специалисты проверяют одни и те же предупреждения с подсказками ИИ и без них." data-en="How much time does a language model save, and how many vulnerabilities does it miss? At IEEE ICCC in Chengdu, Yury Tumanov proposed comparing how specialists review the same alerts with and without AI assistance.">Сколько времени экономит языковая модель и сколько уязвимостей она пропускает? На IEEE ICCC в Чэнду Юрий Туманов предложил сравнить, как специалисты проверяют одни и те же предупреждения с подсказками ИИ и без них.</p>
+        <p class="filelinks"><a href="#iccc-2026" data-ru="Доклад в Чэнду и видеозапись" data-en="Chengdu talk and recording">Доклад в Чэнду и видеозапись</a></p>
+      </div>
+    </div>
+    <details class="speaker-comment">
+      <summary data-ru="Текст статьи" data-en="Full article · translated from Russian">Текст статьи</summary>
+      <div class="press-text" lang="ru">
+        <p>С 11 по 14 декабря в Чэнду (Китай) состоялась ежегодная международная конференция по компьютерным наукам и коммуникациям — ICCC (International Conference on Computer and Communications). В этом году она проходит в 12-й раз — с 11 по 14 декабря 2026.</p>
+        <p>Ведущий эксперт «Ростелекома» по безопасности приложений Юрий Туманов выступил с докладом на английском языке о том, как языковые модели помогают разбирать предупреждения статического анализа. Тема исследования: Evidence-Anchored LLM Triage for Static Application Security Testing in CI/CD Pipelines (Основанная на фактических данных сортировка LLM для статического тестирования безопасности приложений в конвейерах CI/CD).</p>
+        <blockquote>«Статический анализ безопасности приложений (SAST) врёт. Но и большие языковые модели (LLM) тоже умеют врать. Что же нам теперь делать? Для начала ответить на два вопроса: сколько времени мы экономим и сколько реальных проблем пропускаем? Потому что экономить время — это прекрасно, а пропускать уязвимости — нет», — обозначил проблематику Юрий Туманов.</blockquote>
+        <p>Продолжая тему, эксперт рассказал: сканер проверяет код без запуска приложения и отмечает возможные проблемы. Например, он может найти пароль в настройках, но по одному предупреждению не всегда понятно, использует ли его приложение или это тестовая заглушка. Модель помогает найти ответ в коде. Если нужного фрагмента нет, предупреждение остаётся на проверку специалисту.</p>
+        <p>В экспериментах выводы модели сравнили с решениями специалистов. Модель часто соглашалась с прежними оценками команды, но при независимой проверке часть реальных проблем она приняла за ложные тревоги. Юрий предложил проверить подход на новых предупреждениях: сравнить работу специалистов с подсказками ИИ и без них, оставив решение за человеком.</p>
+        <p>Доклады участников будут опубликованы в сборнике конференции и станут частью фонда цифровой библиотеки IEEE Xplore.</p>
+      </div>
+      <div class="press-text" lang="en">
+        <p>Chengdu, China, hosted the annual International Conference on Computer and Communications (ICCC) from 11 to 14 December 2026. This was the twelfth edition of the conference.</p>
+        <p>Yury Tumanov, a lead application security expert at Rostelecom, gave a talk in English on how language models help reviewers assess static analysis warnings. His research was titled “Evidence-Anchored LLM Triage for Static Application Security Testing in CI/CD Pipelines”.</p>
+        <blockquote>“Static application security testing (SAST) lies. Large language models (LLMs) can lie too. So what do we do now? I’d start with two questions. How much time are we saving? How many real problems are we missing? Saving time is great. Missing vulnerabilities isn’t,” said Yury Tumanov.</blockquote>
+        <p>Tumanov explained that a scanner examines code without running the application and flags potential problems. For example, it might find a password in a configuration file. The warning alone may tell us little about whether the application actually uses it or whether it is a placeholder for testing. The model helps find the answer in the code. If the relevant snippet is missing, a specialist reviews the warning.</p>
+        <p>In the experiments, the team compared the model’s conclusions with decisions made by specialists. The model often agreed with the team’s earlier assessments. An independent review, however, found that it had dismissed some genuine problems as false alarms. Tumanov proposed testing the approach on new warnings by comparing how specialists work with and without AI assistance, with the final decision left to the human reviewer.</p>
+        <p>The conference papers will be published in the proceedings and included in the IEEE Xplore digital library.</p>
+      </div>
+    </details>
+  </article>
+  <article class="press-story" id="rt-portal-ccci-2026">
+    <p class="byline meta">
+      <strong data-ru="Внутренний портал Ростелекома" data-en="Rostelecom internal portal">Внутренний портал Ростелекома</strong>
+      <time datetime="2026-11-03" data-ru="3 ноября 2026" data-en="3 November 2026">3 ноября 2026</time>
+      <span data-ru="Новости инфобеза" data-en="Information security news">Новости инфобеза</span>
+    </p>
+    <h3 data-ru="Эксперт «Ростелекома» выступил на международной конференции CCCI 2026 в Китае" data-en="Rostelecom expert speaks at the international CCCI 2026 conference in China">Эксперт «Ростелекома» выступил на международной конференции CCCI 2026 в Китае</h3>
+    <div class="press-intro">
+      <figure class="press-photo">
+        <a href="assets/photos/press/ccci-2026-shanghai.jpg"><img src="assets/photos/press/ccci-2026-shanghai.jpg" width="1702" height="1121" loading="lazy" decoding="async" alt="Участники в зале конференции IEEE CCCI 2026 рядом с экраном видеосвязи / Attendees in the IEEE CCCI 2026 conference room beside a video screen"></a>
+        <figcaption class="meta" data-ru="Зал IEEE CCCI 2026 в Шанхае" data-en="Conference room at IEEE CCCI 2026 in Shanghai">Зал IEEE CCCI 2026 в Шанхае</figcaption>
+      </figure>
+      <div>
+        <p class="desc" data-ru="Кто принимает окончательное решение — модель или человек? После доклада о ZeroFalse на IEEE CCCI Юрий Туманов ответил на вопрос из аудитории и объяснил, как проверить выводы ИИ по коду." data-en="Who makes the final decision, the model or the human? After his ZeroFalse talk at IEEE CCCI, Yury Tumanov answered a question from the audience and explained why a reviewer needs to check the model’s reasoning against the code.">Кто принимает окончательное решение — модель или человек? После доклада о ZeroFalse на IEEE CCCI Юрий Туманов ответил на вопрос из аудитории и объяснил, как проверить выводы ИИ по коду.</p>
+        <p class="filelinks"><a href="#ccci-2026" data-ru="Доклад из Шанхая и материалы" data-en="Shanghai talk and materials">Доклад из Шанхая и материалы</a></p>
+      </div>
+    </div>
+    <details class="speaker-comment">
+      <summary data-ru="Текст статьи" data-en="Full article · translated from Russian">Текст статьи</summary>
+      <div class="press-text" lang="ru">
+        <p>Эксперт отдела безопасной разработки департамента эксплуатации средств ИБ «Ростелекома» Юрий Туманов принял участие 17 октября в конференции CCCI 2026 в Шанхае.</p>
+        <p>CCCI 2026 — это международная конференция по коммуникациям, вычислениям, кибербезопасности и информатике (International Conference on Communications, Computing, Cybersecurity, and Informatics). Доклады конференции будут опубликованы в сборнике трудов и включены в цифровую библиотеку IEEE Xplore. Кроме того, расширенные версии избранных качественных статей могут быть опубликованы в специальных выпусках международных научных журналов, таких как International Journal of Communication Systems и других.</p>
+        <p>Доклад Юрия Туманова был посвящён теме «ZeroFalse: доказательный триаж срабатываний статического анализа (SAST) локальными языковыми моделями» (англ. Evidence-Gated SAST Triage with Small Local LLMs: A ZeroFalse-Inspired Precision-First Pipeline).</p>
+        <p>Эксперт рассказал, как на практике искусственный интеллект помогает проверять безопасность программ:</p>
+        <blockquote>«Инструменты статического анализа, или SAST, изучают исходный код без запуска приложения и отмечают потенциальные уязвимости. Однако каждое такое предупреждение требует проверки: действительно ли в коде есть уязвимость или это ложная тревога? В нашей работе небольшие локальные языковые модели помогают разбирать такие предупреждения. Причём вывод должен опираться на проверяемые сведения из кода. Если оснований недостаточно, случай остается на рассмотрение специалиста».</blockquote>
+        <p>После выступления эксперту «Ростелекома» задали вопрос: «Кто в итоге принимает решение: модель или человек?» В ответ Юрий привёл высказывание древнегреческого философа Протагора: «Человек есть мера всех вещей».</p>
+        <blockquote>«Для меня в контексте информационной безопасности это означает, что человек задаёт требования и определяет границы допустимого риска. ИИ может помочь собрать свидетельства и обосновать вывод, но убедительность ответа ещё не гарантирует его правильности. Поэтому важно понимать основания решения, иметь возможность их проверить и сохранять участие специалиста там, где остаётся неопределённость», — пояснил Юрий Туманов.</blockquote>
+      </div>
+      <div class="press-text" lang="en">
+        <p>On 17 October, Yury Tumanov, an expert in the Secure Development Division of Rostelecom’s Information Security Operations Department, took part in CCCI 2026 in Shanghai.</p>
+        <p>CCCI 2026 is the International Conference on Communications, Computing, Cybersecurity, and Informatics. The conference papers will be published in the proceedings and included in the IEEE Xplore digital library. Extended versions of selected papers may also appear in special issues of international academic journals, including the International Journal of Communication Systems.</p>
+        <p>Tumanov’s talk on ZeroFalse and the use of local language models to triage static analysis findings was titled “Evidence-Gated SAST Triage with Small Local LLMs: A ZeroFalse-Inspired Precision-First Pipeline”.</p>
+        <p>He explained how artificial intelligence can help assess software security in practice.</p>
+        <blockquote>“Static application security testing (SAST) tools examine source code without running the application and flag potential vulnerabilities. Each warning needs to be checked. Is there really a vulnerability in the code, or is it a false alarm? In our work, small local language models help us review these warnings. Each conclusion has to rest on verifiable evidence from the code. If the evidence is insufficient, a specialist reviews the case.”</blockquote>
+        <p>After the talk, someone asked the Rostelecom expert, “Who ultimately makes the decision, the model or the human?” Tumanov quoted the ancient Greek philosopher Protagoras. “Man is the measure of all things.”</p>
+        <blockquote>“To me, in information security, this means people set the requirements and decide what level of risk is acceptable. AI can help gather evidence and justify a conclusion, but a persuasive answer can still be wrong. We need to understand the basis for a decision, be able to verify it and keep a specialist involved wherever uncertainty remains,” Tumanov explained.</blockquote>
+      </div>
+    </details>
+  </article>
   <article class="press-story" id="tproger-2026-09-offzone">
     <p class="byline meta">
       <strong>Tproger</strong>
@@ -537,6 +625,7 @@ footer .prompt{color:var(--lime)}
     <a href="https://www.youtube.com/watch?v=9fNWCXnYSmU" data-ru="Запись на YouTube" data-en="Watch on YouTube">Запись на YouTube</a>
     <a href="slides/ICCC_2026_IC012_Tumanov.pdf" data-ru="Слайды (PDF)" data-en="Slides (PDF)">Слайды (PDF)</a>
     <a href="https://www.iccc.org/program.html" data-ru="Расписание конференции" data-en="Conference schedule">Расписание конференции</a>
+    <a href="#rt-portal-iccc-2026" data-ru="Статья Ростелекома" data-en="Rostelecom article">Статья Ростелекома</a>
   </p>
   <div class="video" data-src="https://www.youtube-nocookie.com/embed/9fNWCXnYSmU?autoplay=1">
     <button class="play" type="button">
@@ -708,7 +797,11 @@ footer .prompt{color:var(--lime)}
       <footer><cite data-ru="Юрий Туманов · комментарий о выступлении на CCCI 2026" data-en="Yury Tumanov · comment on the CCCI 2026 presentation">Юрий Туманов · комментарий о выступлении на CCCI 2026</cite></footer>
     </blockquote>
   </details>
-  <p class="filelinks"><a href="assets/certificates/ccci-2026-attendance-tumanov.pdf" data-ru="Сертификат участия (PDF)" data-en="Certificate of attendance (PDF)">Сертификат участия (PDF)</a><a href="https://ccci.udg.edu/CCCI2026_program_brochure_v2.pdf#page=16" data-ru="Доклад в программе · с. 16" data-en="Talk in the programme · p. 16">Доклад в программе · с. 16</a></p>
+  <p class="filelinks">
+    <a href="assets/certificates/ccci-2026-attendance-tumanov.pdf" data-ru="Сертификат участия (PDF)" data-en="Certificate of attendance (PDF)">Сертификат участия (PDF)</a>
+    <a href="https://ccci.udg.edu/CCCI2026_program_brochure_v2.pdf#page=16" data-ru="Доклад в программе · с. 16" data-en="Talk in the programme · p. 16">Доклад в программе · с. 16</a>
+    <a href="#rt-portal-ccci-2026" data-ru="Статья Ростелекома" data-en="Rostelecom article">Статья Ростелекома</a>
+  </p>
   <div class="conference-media">
     <figure><a href="assets/certificates/ccci-2026-attendance-tumanov.pdf"><img src="assets/certificates/ccci-2026-attendance-tumanov.png" width="1061" height="1500" loading="lazy" decoding="async" alt="Сертификат онлайн-участия Юрия Туманова в IEEE CCCI 2026 / Yury Tumanov's IEEE CCCI 2026 online attendance certificate"></a><figcaption data-ru="Сертификат участия · IEEE CCCI 2026 · выдан 17 октября 2026" data-en="Certificate of attendance · IEEE CCCI 2026 · issued 17 October 2026">Сертификат участия · IEEE CCCI 2026 · выдан 17 октября 2026</figcaption></figure>
     <figure><a href="assets/photos/ccci-2026-novotel-shanghai-caohejing.jpg"><img class="venue-photo" src="assets/photos/ccci-2026-novotel-shanghai-caohejing.jpg" width="1226" height="871" loading="lazy" decoding="async" alt="Novotel Shanghai Caohejing, отель из списка CCCI 2026 / a hotel listed by CCCI 2026"></a><figcaption>Novotel Shanghai Caohejing · <span data-ru="отель из списка CCCI 2026 · фото:" data-en="hotel listed by CCCI 2026 · photo:">отель из списка CCCI 2026 · фото:</span> <a href="https://ccci.udg.edu/venue.php" data-ru="сайт конференции" data-en="conference website">сайт конференции</a></figcaption></figure>
