@@ -136,6 +136,16 @@ h1:hover::after{opacity:.9;animation:gl2 .5s steps(2,end) infinite}
   color:var(--mag-soft);margin:0 0 22px;text-shadow:0 0 16px rgba(255,45,149,.35)}
 .lede{margin:0 0 16px;max-width:68ch;color:var(--fg)}
 .lede b{color:var(--fg-bright);font-weight:600}
+.disclosure>summary{display:flex;align-items:center;gap:14px;min-height:44px;list-style:none;cursor:pointer;color:var(--cyan)}
+.disclosure>summary::-webkit-details-marker{display:none}
+.disclosure>summary::after{content:"";flex:none;width:9px;height:9px;margin-inline:2px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.disclosure[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.disclosure>summary:hover,.disclosure>summary:hover h2{color:var(--cyan-soft)}
+.disclosure>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bio-disclosure>summary{width:fit-content;padding:0 12px;background:var(--panel);border:1px solid var(--line-hot);font-weight:600}
+.bio-content{margin-top:16px;padding-inline-start:16px;border-inline-start:2px solid var(--mag)}
+.bio-content p:last-child{margin-bottom:0}
 
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
 .links a{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
@@ -175,6 +185,8 @@ h2{display:flex;align-items:center;gap:12px;margin:68px 0 26px;
   font:700 12px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
 h2 .bar{flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);opacity:.5}
 h2 .hash{color:var(--mag);text-shadow:0 0 12px rgba(255,45,149,.6)}
+.press-disclosure>summary{margin:56px 0 14px;padding:12px 0}
+.press-disclosure h2{flex:1;margin:0;scroll-margin-top:16px}
 
 .year{font:700 11px/1 var(--mono);letter-spacing:.28em;color:var(--dim);
   margin:38px 0 18px;padding-left:2px}
@@ -400,10 +412,36 @@ html:lang(zh) .qr-panel p{line-height:1.65}
 <header>
   <h1 data-text="Юрий Туманов" data-ru="Юрий Туманов" data-en="Yuriy Tumanov" data-zh="尤里·图马诺夫">Юрий Туманов</h1>
   <p class="role" data-ru="к.т.н. · AppSec / MLSecOps · evidence-first триаж SAST" data-en="Ph.D. · AppSec / MLSecOps · evidence-anchored SAST triage" data-zh="技术科学副博士 · AppSec / MLSecOps · 基于证据的 SAST 告警研判">к.т.н. · AppSec / MLSecOps · evidence-first триаж SAST</p>
-  <p class="lede" data-ru="Ведущий эксперт по безопасной разработке и MLSecOps в «Ростелекоме». Более 17 лет в информационной безопасности: secure SDLC, внедрение SAST, DAST и SCA, управление уязвимостями, безопасность CI/CD. Ранее — МТС, «СберТех», НТЦ ИТ РОСА; преподавал в НИЯУ МИФИ."
-     data-en="Lead expert in secure development and MLSecOps at Rostelecom. Over 17 years in information security: secure SDLC, SAST/DAST/SCA rollout, vulnerability management, CI/CD security. Previously at MTS, SberTech and ROSA; taught at MEPhI." data-zh="我在俄罗斯电信（Rostelecom）担任安全开发与 MLSecOps 资深专家，从事信息安全工作超过 17 年。我的工作涵盖安全软件开发生命周期、SAST、DAST 和 SCA 的落地、漏洞管理及 CI/CD 安全。我曾在 MTS、SberTech 和 ROSA 工作，也曾在俄罗斯国立核能研究大学（MEPhI）任教。">Ведущий эксперт по безопасной разработке и MLSecOps в «Ростелекоме». Более 17 лет в информационной безопасности: secure SDLC, внедрение SAST, DAST и SCA, управление уязвимостями, безопасность CI/CD. Ранее — МТС, «СберТех», НТЦ ИТ РОСА; преподавал в НИЯУ МИФИ.</p>
-  <p class="lede" data-ru="Текущая линия исследований — ZeroFalse: доказательный триаж срабатываний статического анализа локальными языковыми моделями внутри закрытого контура. Модель не получает права на вердикт, пока не сошлётся на проверяемые улики в коде; при нехватке улик отвечает Unknown и передаёт находку человеку."
-     data-en="Current research line — ZeroFalse: evidence-anchored triage of static-analysis findings with local language models inside a closed perimeter. The model may not issue a verdict until it cites verifiable evidence in the code; when evidence is insufficient it answers Unknown and routes the finding to a human." data-zh="目前，我专注于 ZeroFalse 项目，研究如何在隔离环境中用本地语言模型研判静态分析告警。模型必须先引用可核实的代码证据，才能作出判断。证据不足时，模型返回 Unknown（未知），交由专家复核。">Текущая линия исследований — ZeroFalse: доказательный триаж срабатываний статического анализа локальными языковыми моделями внутри закрытого контура. Модель не получает права на вердикт, пока не сошлётся на проверяемые улики в коде; при нехватке улик отвечает Unknown и передаёт находку человеку.</p>
+  <p class="lede"
+     data-ru="Ведущий эксперт по безопасной разработке и MLSecOps в «Ростелекоме». В исследовательском проекте ZeroFalse изучаю, как локальные языковые модели могут оценивать срабатывания статического анализа на основе проверяемых свидетельств из кода."
+     data-en="I’m a lead expert in secure software development and MLSecOps at Rostelecom. In my ZeroFalse research, I study how local language models can assess static analysis findings using verifiable evidence from source code."
+     data-zh="我在俄罗斯电信（Rostelecom）担任安全开发与 MLSecOps 资深专家。在 ZeroFalse 项目中，我研究如何让本地语言模型依据可核实的代码证据研判静态分析告警。">Ведущий эксперт по безопасной разработке и MLSecOps в «Ростелекоме». В исследовательском проекте ZeroFalse изучаю, как локальные языковые модели могут оценивать срабатывания статического анализа на основе проверяемых свидетельств из кода.</p>
+  <details class="disclosure bio-disclosure" id="bio">
+    <summary><span data-ru="Полная биография" data-en="Full biography" data-zh="完整简介">Полная биография</span></summary>
+    <div class="bio-content">
+      <p class="lede"
+         data-ru="В 2009 году получил в НИЯУ МИФИ диплом специалиста по информационной безопасности автоматизированных систем. В 2012 году защитил кандидатскую диссертацию о верификации программного обеспечения облачных сред на наличие деструктивных свойств. Работал доцентом в НИЯУ МИФИ и Финансовом университете при Правительстве РФ. В МИФИ преподавал безопасность приложений, управление уязвимостями и основы CI/CD."
+         data-en="I earned a Specialist Diploma in information security for automated systems at the National Research Nuclear University MEPhI in 2009 and a doctoral-level Candidate of Technical Sciences degree there in 2012. My dissertation studied software verification for destructive properties in cloud computing environments. I was an associate professor at MEPhI and at the Financial University under the Government of the Russian Federation. At MEPhI, I taught application security, vulnerability management, and CI/CD fundamentals."
+         data-zh="2009 年，我在俄罗斯国立核能研究大学（MEPhI）获得自动化系统信息安全专业的专家文凭。2012 年，我在该校获得技术科学副博士学位，论文研究如何验证云计算环境中的软件是否具有破坏性属性。我曾任该校和俄罗斯联邦政府直属金融大学的副教授，在 MEPhI 教授应用安全、漏洞管理和 CI/CD 基础。">В 2009 году получил в НИЯУ МИФИ диплом специалиста по информационной безопасности автоматизированных систем. В 2012 году защитил кандидатскую диссертацию о верификации программного обеспечения облачных сред на наличие деструктивных свойств. Работал доцентом в НИЯУ МИФИ и Финансовом университете при Правительстве РФ. В МИФИ преподавал безопасность приложений, управление уязвимостями и основы CI/CD.</p>
+      <p class="lede"
+         data-ru="В «Ростелекоме» работаю с ноября 2025 года. Ранее занимался безопасностью приложений в МТС, «СберТехе» и НТЦ ИТ РОСА. Моя работа охватывает безопасный жизненный цикл разработки, внедрение SAST, DAST и SCA, управление уязвимостями и безопасность CI/CD."
+         data-en="I joined Rostelecom in November 2025, following application security roles at MTS, SberTech and ROSA. My work covers the secure software development lifecycle, adoption of SAST, DAST and software composition analysis, vulnerability management, and CI/CD security."
+         data-zh="我于 2025 年 11 月加入俄罗斯电信，此前在 MTS、SberTech 和 ROSA 从事应用安全工作。我的工作涉及安全软件开发生命周期、静态和动态应用安全测试（SAST、DAST）及软件成分分析（SCA）的落地，以及漏洞管理和 CI/CD 安全。">В «Ростелекоме» работаю с ноября 2025 года. Ранее занимался безопасностью приложений в МТС, «СберТехе» и НТЦ ИТ РОСА. Моя работа охватывает безопасный жизненный цикл разработки, внедрение SAST, DAST и SCA, управление уязвимостями и безопасность CI/CD.</p>
+      <p class="lede"
+         data-ru="В ZeroFalse исследую триаж срабатываний статического анализа в изолированной среде. Локальная модель извлекает свидетельства из исходного кода, а отдельная программа проверяет их и применяет правило принятия решения. При нехватке свидетельств срабатывание получает статус Unknown и передаётся специалисту."
+         data-en="In ZeroFalse, I study how to triage static application security testing findings in isolated environments. A local language model extracts evidence from the source code, and a separate program verifies that evidence and applies a decision rule. When the evidence is insufficient, the finding is marked Unknown and sent to a specialist for review."
+         data-zh="在 ZeroFalse 项目中，我研究如何在隔离环境中研判静态应用安全测试告警。本地语言模型从源代码中提取证据，由独立程序核实证据并按规则作出判断。证据不足时，告警被标记为 Unknown（未知），交由专家复核。">В ZeroFalse исследую триаж срабатываний статического анализа в изолированной среде. Локальная модель извлекает свидетельства из исходного кода, а отдельная программа проверяет их и применяет правило принятия решения. При нехватке свидетельств срабатывание получает статус Unknown и передаётся специалисту.</p>
+      <p class="lede"
+         data-ru="В 2026 году выступил на IEEE CCCI по видеосвязи из Шанхая и представил результаты очно на IEEE ICCC в Чэнду и «КИБ-2026» в НИЯУ МИФИ. Вношу вклад в открытые инструменты статического анализа и безопасности цепочек поставок ПО, в том числе PMD, SpotBugs, Syft и Grype."
+         data-en="In 2026, I presented this research online from Shanghai at IEEE CCCI and in person at IEEE ICCC in Chengdu and KIB 2026 at MEPhI. I contribute to open-source tools for static analysis and software supply chain security, including PMD, SpotBugs, Syft and Grype."
+         data-zh="2026 年，我在上海通过视频连线向 IEEE CCCI 作报告，并在成都 IEEE ICCC 和莫斯科 MEPhI 举办的 KIB 2026 会议上作了现场报告。我也为静态分析和软件供应链安全相关的开源工具贡献代码，包括 PMD、SpotBugs、Syft 和 Grype。">В 2026 году выступил на IEEE CCCI по видеосвязи из Шанхая и представил результаты очно на IEEE ICCC в Чэнду и «КИБ-2026» в НИЯУ МИФИ. Вношу вклад в открытые инструменты статического анализа и безопасности цепочек поставок ПО, в том числе PMD, SpotBugs, Syft и Grype.</p>
+      <p class="filelinks">
+        <a href="https://lib-repository.mephi.ru/abstracts_of_dissertations_mephi/Tumanov_Zaschita_sred_oblachnyh_vychislenij_putem_verifikacii_2012.pdf" data-ru="Автореферат диссертации" data-en="Dissertation abstract" data-zh="学位论文摘要">Автореферат диссертации</a>
+        <a href="#ccci-2026-paper" data-ru="Статья в IEEE Xplore" data-en="IEEE Xplore paper" data-zh="IEEE Xplore 论文">Статья в IEEE Xplore</a>
+        <a href="#open-source" data-ru="Вклад в открытый код" data-en="Open-source contributions" data-zh="开源贡献">Вклад в открытый код</a>
+      </p>
+    </div>
+  </details>
   <ul class="links">
     <li><a href="https://www.linkedin.com/in/yury-tumanov-bb55b531/">LinkedIn</a></li>
     <li><a href="https://github.com/Eljees">GitHub</a></li>
@@ -586,8 +624,8 @@ html:lang(zh) .qr-panel p{line-height:1.65}
   </ul>
 </details>
 
-<section aria-labelledby="press">
-  <h2 id="press"><span class="hash">//</span><span data-ru="В фокусе медиа" data-en="In the media" data-zh="媒体报道">В фокусе медиа</span><span class="bar"></span></h2>
+<details class="disclosure press-disclosure">
+  <summary><h2 id="press"><span class="hash" aria-hidden="true">//</span><span data-ru="В фокусе медиа" data-en="In the media" data-zh="媒体报道">В фокусе медиа</span><span class="bar"></span></h2></summary>
   <article class="press-story" id="rt-portal-iccc-2026">
     <p class="byline meta">
       <strong data-ru="Внутренний портал Ростелекома" data-en="Rostelecom internal portal" data-zh="俄罗斯电信（Rostelecom）内部门户">Внутренний портал Ростелекома</strong>
@@ -696,7 +734,7 @@ html:lang(zh) .qr-panel p{line-height:1.65}
     </figure>
     <p class="filelinks"><a href="https://tproger.ru/articles/ai-piwet-ai-proveryaet-pochemu-uyazvimosti-poyavlyayutsya-pachkami-i-k" data-ru="Читать на Tproger" data-en="Read on Tproger" data-zh="在 Tproger 阅读">Читать на Tproger</a><a href="#offzone-2026" data-ru="Доклад на OFFZONE 2026" data-en="OFFZONE 2026 talk" data-zh="OFFZONE 2026 演讲">Доклад на OFFZONE 2026</a></p>
   </article>
-</section>
+</details>
 
 <h2><span class="hash">//</span><span data-ru="Выступления" data-en="Talks" data-zh="演讲">Выступления</span><span class="bar"></span></h2>
 <div class="year">2026</div>
@@ -1293,6 +1331,33 @@ html:lang(zh) .qr-panel p{line-height:1.65}
     current.searchParams.set('lang', lang);
     if (location.protocol !== 'file:') history.replaceState(history.state, '', current);
   }));
+})();
+</script>
+
+<script>
+(() => {
+  function revealLinkedDetails(hash) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { return; }
+    if (!target) return;
+
+    let opened = false;
+    for (let details = target.parentElement.closest('details'); details; details = details.parentElement.closest('details')) {
+      if (details.open) continue;
+      details.open = true;
+      opened = true;
+    }
+    if (opened) return target;
+  }
+
+  revealLinkedDetails(location.hash);
+  window.addEventListener('hashchange', () => revealLinkedDetails(location.hash)?.scrollIntoView());
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealLinkedDetails(link.hash);
+  });
 })();
 </script>
 
