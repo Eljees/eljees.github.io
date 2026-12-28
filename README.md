@@ -40,11 +40,11 @@ git add -A && git commit -m "обновил портфолио" && git push
 <a id="github-activity"></a>
 ## Как считаем вклад в открытый код
 
-[Снимок данных](oss-stats.json) содержит даты периода и время проверки в UTC. У показателей разный охват.
+[Снимок данных](oss-stats.json) содержит дату создания аккаунта и время проверки в UTC. PR и коммиты считаются за всё время работы аккаунта.
 
-- **Pull requests.** [Публичные PR Eljees в сторонних репозиториях](https://github.com/search?q=is%3Apr+author%3AEljees+-user%3AEljees+is%3Apublic&type=pullrequests). За последние 12 месяцев считаем PR по дате слияния. Отдельно показываем текущее число открытых PR, число закрытых без слияния и общее количество PR за всё время. Каждый репозиторий с принятым PR считается одним проектом.
-- **Коммиты.** За 12 месяцев суммируем коммиты, которые GitHub [засчитал в профиле](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference) в публичных репозиториях. Берём только строки с видимостью `PUBLIC` из `commitContributionsByRepository`. Учитываются и собственные, и сторонние проекты.
-- **Пуши.** За 12 месяцев считаем события `push` и `force_push` пользователя Eljees в [журналах активности](https://docs.github.com/en/rest/repos/repos#list-repository-activities) его публичных репозиториев, включая форки. Создание веток и слияния PR учитываются GitHub отдельно и в эту сумму не входят. Число пушей может отличаться от числа коммитов.
+- **Pull requests.** [Публичные PR Eljees в сторонних репозиториях](https://github.com/search?q=is%3Apr+author%3AEljees+-user%3AEljees+is%3Apublic&type=pullrequests) за всё время. Разбивка на принятые, открытые и закрытые без слияния отражает их статус на дату проверки. Каждый репозиторий с принятым PR считается одним проектом.
+- **Коммиты.** Суммируем коммиты, которые GitHub [засчитал в профиле](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference) с момента создания аккаунта. Из `commitContributionsByRepository` берём только публичные репозитории, собственные и сторонние. Запрашиваем непересекающиеся интервалы и проверяем полноту каждого ответа.
+- **Пуши.** Считаем события `push` и `force_push` пользователя Eljees во всей доступной [истории активности](https://docs.github.com/en/rest/repos/repos#list-repository-activities) его публичных репозиториев, включая форки. Этот журнал не гарантирует сохранность ранних событий. Создание веток и слияния PR учитываются GitHub отдельно.
 
 Для проверки нужны PowerShell 7, Python 3.9+ и авторизованный GitHub CLI. Скрипт ожидает соседний каталог `tumanov-portfolio` для записи реестра.
 

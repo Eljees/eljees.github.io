@@ -39,9 +39,7 @@ function Save-Utf8($path, $text){
 $ProfileToday = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, 'Russian Standard Time').Date
 $today = $ProfileToday.ToString('dd.MM.yyyy')
 $isoDate = $ProfileToday.ToString('yyyy-MM-dd')
-$periodStart = $ProfileToday.AddYears(-1).ToString('yyyy-MM-dd')
 $baseQuery = "is:pr author:$Author -user:$Author is:public"
-$windowQuery = "$baseQuery is:merged merged:$periodStart..$isoDate"
 
 function Search-GitHub($q, $page = 1) {
   $raw = & gh api --method GET search/issues -f "q=$q" -f 'per_page=100' -f "page=$page" -f 'sort=updated' -f 'order=desc'
@@ -56,7 +54,6 @@ Log '--- старт ---'
 $merged = Search-Count "$baseQuery is:merged"
 $open = Search-Count "$baseQuery is:open"
 $closed = Search-Count "$baseQuery is:closed is:unmerged"
-$mergedYear = Search-Count $windowQuery
 $total = $merged + $open + $closed
 if ($total -eq 0 -or $total -gt 1000) { throw 'Empty or over-limit search; partition/review before publishing' }
 
@@ -74,30 +71,33 @@ foreach ($page in 1..$pages) {
 }
 if ($items.Count -ne $total) { throw 'Missing search results; no statistics will be published' }
 $repos = @{}; $mergedRepos = @{}
-$actualMerged=0; $actualOpen=0; $actualClosed=0; $actualYear=0
+$actualMerged=0; $actualOpen=0; $actualClosed=0
 foreach ($item in $items.Values) {
   $rp = $item.repository_url -replace '^https://api.github.com/repos/', ''
   $repos[$rp] = 1
   if ($item.pull_request.merged_at) {
     $actualMerged++; $mergedRepos[$rp] = 1
-    $mergeDate = ([datetimeoffset]$item.pull_request.merged_at).UtcDateTime.ToString('yyyy-MM-dd')
-    if ($mergeDate -ge $periodStart -and $mergeDate -le $isoDate) { $actualYear++ }
   } elseif ($item.state -eq 'open') { $actualOpen++ } else { $actualClosed++ }
 }
-if ($actualMerged -ne $merged -or $actualOpen -ne $open -or $actualClosed -ne $closed -or $actualYear -ne $mergedYear) {
+if ($actualMerged -ne $merged -or $actualOpen -ne $open -or $actualClosed -ne $closed) {
   throw 'Full result set disagrees with independent count queries; no statistics will be published'
 }
 $projects = $mergedRepos.Count; $touched = $repos.Count
-Log "смерджено всего $merged, за 12 месяцев $mergedYear, открыто $open, закрыто без merge $closed; проектов $projects, репозиториев $touched"
-$activityRaw = & python (Join-Path $PSScriptRoot 'github_activity.py') $periodStart
+Log "смерджено всего $merged, открыто $open, закрыто без merge $closed; проектов $projects, репозиториев $touched"
+$activityRaw = & python (Join-Path $PSScriptRoot 'github_activity.py')
 if ($LASTEXITCODE -ne 0) { throw 'GitHub activity incomplete; no statistics will be published' }
 $activity = $activityRaw | ConvertFrom-Json -AsHashtable
 if ($activity.as_of_utc -is [datetime]) {
   $activity.as_of_utc = $activity.as_of_utc.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
 }
-Log "коммитов $($activity.commit_contributions), пушей $($activity.pushes)"
+$activity.account_created_at = ([datetimeoffset]$activity.account_created_at).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ssZ')
+if ($activity.earliest_recorded_push_at) {
+  $activity.earliest_recorded_push_at = ([datetimeoffset]$activity.earliest_recorded_push_at).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ssZ')
+}
+$periodStart = $activity.account_created_at.Substring(0, 10)
+Log "коммитов за всё время $($activity.commit_contributions), пушей в доступной истории $($activity.pushes)"
 if ($VerifyOnly) {
-  [ordered]@{ merged=$merged; merged_12_months=$mergedYear; open=$open; closed_unmerged=$closed; total=$total; projects=$projects; repos=$touched; updated_iso=$isoDate; period_start=$periodStart; activity=$activity } | ConvertTo-Json
+  [ordered]@{ merged=$merged; open=$open; closed_unmerged=$closed; total=$total; projects=$projects; repos=$touched; updated_iso=$isoDate; period_start=$periodStart; activity=$activity } | ConvertTo-Json
   exit 0
 }
 
@@ -105,7 +105,7 @@ if ($VerifyOnly) {
 $indexPath = Join-Path $SiteRoot 'index.html'
 $html = Get-Content -Path $indexPath -Raw -Encoding utf8
 $numbers = @{
-  merged=$mergedYear; open=$open; projects=$projects; repos=$touched
+  merged=$merged; open=$open; projects=$projects; repos=$touched
   total=$total; closed=$closed; commits=$activity.commit_contributions; pushes=$activity.pushes
 }
 foreach ($key in $numbers.Keys) {
@@ -115,8 +115,6 @@ foreach ($key in $numbers.Keys) {
 }
 $html = [regex]::Replace($html, '(?<=<span id="oss-updated">)[^<]*(?=</span>)', $today)
 $html = [regex]::Replace($html, '(?<=<span id="site-updated">)[^<]*(?=</span>)', $today)
-$mergedWindowUrl = 'https://github.com/search?q={0}&amp;type=pullrequests' -f [uri]::EscapeDataString($windowQuery)
-$html = [regex]::Replace($html, 'https://github.com/search\?q=[^"\n]+&amp;type=pullrequests(?=" data-ru="смерджённые")', $mergedWindowUrl)
 Save-Utf8 $indexPath $html
 
 # ── 1b. oss-stats.json — источник правды для страницы ───────────
@@ -126,7 +124,6 @@ Save-Utf8 $indexPath $html
 $jsonPath = Join-Path $SiteRoot 'oss-stats.json'
 $stats = [ordered]@{
   merged          = $merged
-  merged_12_months = $mergedYear
   period_start    = $periodStart
   period_end      = $isoDate
   scope           = 'Public PRs authored by Eljees in repositories owned by others'
@@ -159,7 +156,6 @@ $sb = [System.Text.StringBuilder]::new()
 [void]$sb.AppendLine("period_end: `"$isoDate`"")
 [void]$sb.AppendLine('counts:')
 [void]$sb.AppendLine("  merged: $merged          # принятых pull request в чужие проекты")
-[void]$sb.AppendLine("  merged_12_months: $mergedYear")
 [void]$sb.AppendLine("  open: $open           # открытых, ожидают решения мейнтейнеров")
 [void]$sb.AppendLine("  closed_unmerged: $closed # закрытых без принятия")
 [void]$sb.AppendLine("  total: $total")
@@ -168,9 +164,8 @@ $sb = [System.Text.StringBuilder]::new()
 [void]$sb.AppendLine('query:')
 [void]$sb.AppendLine("  merged: `"$baseQuery is:merged`"")
 [void]$sb.AppendLine("  open: `"$baseQuery is:open`"")
-[void]$sb.AppendLine("  merged_12_months: `"$windowQuery`"")
 [void]$sb.AppendLine("  closed_unmerged: `"$baseQuery is:closed is:unmerged`"")
-[void]$sb.AppendLine('# Коммиты в публичных репозиториях и пуши в публичные репозитории Eljees за 12 месяцев.')
+[void]$sb.AppendLine('# Коммиты за всё время и пуши, найденные в доступной истории публичных репозиториев Eljees.')
 [void]$sb.AppendLine('activity:')
 foreach ($entry in $activity.GetEnumerator()) {
   $value = $entry.Value | ConvertTo-Json -Compress
@@ -184,7 +179,7 @@ Save-Utf8 (Join-Path $RepoRoot 'oss.yaml') ($sb.ToString().Replace("`r`n", "`n")
 $mdPath = Join-Path $RepoRoot 'portfolio.md'
 $md = Get-Content -Path $mdPath -Raw -Encoding utf8
 $statLine = @"
-За 12 месяцев ($periodStart — $isoDate) в сторонние проекты принято **$mergedYear PR**. За тот же период GitHub учёл **$($activity.commit_contributions) коммитов** в публичных репозиториях. В публичных репозиториях Eljees, включая форки, зафиксировано **$($activity.pushes) пушей**.
+С момента создания аккаунта GitHub учёл **$($activity.commit_contributions) коммитов** в публичных репозиториях. В доступной истории публичных репозиториев Eljees, включая форки, найдено **$($activity.pushes) пушей**.
 
 На **$today** всего отправлено **$total** публичных PR в сторонние репозитории. Принято **$merged**, открыто **$open**, закрыто без слияния **$closed**. Хотя бы один PR принят в **$projects** из **$touched** репозиториев.
 "@

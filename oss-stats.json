@@ -1,23 +1,25 @@
 {
   "merged": 294,
-  "merged_12_months": 294,
-  "period_start": "2025-12-28",
+  "period_start": "2019-11-06",
   "period_end": "2026-12-28",
   "scope": "Public PRs authored by Eljees in repositories owned by others",
-  "open": 405,
-  "closed_unmerged": 59,
-  "total": 758,
+  "open": 406,
+  "closed_unmerged": 60,
+  "total": 760,
   "projects": 181,
-  "repos": 503,
+  "repos": 505,
   "updated": "28.12.2026",
   "updated_iso": "2026-12-28",
   "activity": {
-    "as_of_utc": "2026-12-28T07:05:00Z",
-    "commit_contributions": 485,
-    "commit_repositories": 183,
-    "pushes": 564,
+    "as_of_utc": "2026-12-28T08:24:05Z",
+    "account_created_at": "2019-11-06T08:35:03Z",
+    "commit_contributions": 548,
+    "commit_repositories": 185,
+    "pushes": 574,
     "force_pushes": 97,
-    "push_repositories": 132,
-    "public_repositories_checked": 532
+    "push_repositories": 134,
+    "public_repositories_checked": 534,
+    "push_history_scope": "available_repository_activity_without_date_filter",
+    "earliest_recorded_push_at": "2024-10-11T22:53:01Z"
   }
 }
