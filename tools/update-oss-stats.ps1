@@ -41,33 +41,77 @@ $today = $ProfileToday.ToString('dd.MM.yyyy')
 $isoDate = $ProfileToday.ToString('yyyy-MM-dd')
 $baseQuery = "is:pr author:$Author -user:$Author is:public"
 
-function Search-GitHub($q, $page = 1) {
-  $raw = & gh api --method GET search/issues -f "q=$q" -f 'per_page=100' -f "page=$page" -f 'sort=updated' -f 'order=desc'
+function Search-GitHub($q, $page = 1, $perPage = 100) {
+  $raw = & gh api --method GET search/issues -f "q=$q" -f "per_page=$perPage" -f "page=$page" -f 'sort=created' -f 'order=asc'
   if ($LASTEXITCODE -ne 0) { throw 'GitHub search failed; no statistics will be published' }
   $result = ($raw -join "`n") | ConvertFrom-Json
   if ($result.incomplete_results) { throw 'GitHub search is incomplete; no statistics will be published' }
   return $result
 }
-function Search-Count($q) { (Search-GitHub $q).total_count }
+function Search-Count($query) { (Search-GitHub $query 1 1).total_count }
+
+function Search-QueryForInterval($query, $start, $end) {
+  if ($start -and $end) { return "$query created:$start..$end" }
+  if ($start) { return "$query created:>=$start" }
+  if ($end) { return "$query created:<=$end" }
+  return $query
+}
+
+function Add-SearchItems($query, $count, $items, $start = '', $end = '') {
+  if ($count -eq 0) { return }
+  $partition = Search-QueryForInterval $query $start $end
+
+  if ($count -gt 1000) {
+    # GitHub Search only exposes the first 1,000 items per query. Use the
+    # creation timestamp of the 501st item to split the query without overlap.
+    $middlePage = Search-GitHub $partition 6
+    if ($middlePage.total_count -ne $count -or $middlePage.items.Count -ne 100) {
+      throw 'Search changed before partitioning; retry later'
+    }
+    $pivot = ([datetimeoffset]$middlePage.items[0].created_at).UtcDateTime
+    $split = $pivot.ToString('yyyy-MM-ddTHH:mm:ssZ')
+    $before = $pivot.AddSeconds(-1).ToString('yyyy-MM-ddTHH:mm:ssZ')
+    $left = Search-Count (Search-QueryForInterval $query $start $before)
+    $right = Search-Count (Search-QueryForInterval $query $split $end)
+    if ($left -eq 0 -or $right -eq 0 -or ($left + $right) -ne $count) {
+      throw 'Search partitions do not cover the expected results; retry later'
+    }
+    Add-SearchItems $query $left $items $start $before
+    Add-SearchItems $query $right $items $split $end
+    return
+  }
+
+  foreach ($page in 1..([math]::Ceiling($count / 100))) {
+    $result = Search-GitHub $partition $page
+    if ($result.total_count -ne $count) { throw 'Search changed during pagination; retry later' }
+    foreach ($item in $result.items) {
+      if ($items.ContainsKey($item.html_url)) { throw 'Duplicate search page item; retry later' }
+      $items[$item.html_url] = $item
+    }
+  }
+}
 
 Log '--- старт ---'
-$merged = Search-Count "$baseQuery is:merged"
-$open = Search-Count "$baseQuery is:open"
-$closed = Search-Count "$baseQuery is:closed is:unmerged"
+$mergedQuery = "$baseQuery is:merged"
+$openQuery = "$baseQuery is:open"
+$closedQuery = "$baseQuery is:closed is:unmerged"
+$merged = Search-Count $mergedQuery
+$open = Search-Count $openQuery
+$closed = Search-Count $closedQuery
 $total = $merged + $open + $closed
-if ($total -eq 0 -or $total -gt 1000) { throw 'Empty or over-limit search; partition/review before publishing' }
+if ($total -eq 0 -or (Search-Count $baseQuery) -ne $total) {
+  throw 'Search totals disagree with the individual PR states; retry later'
+}
 
-# Stable pagination, duplicate detection and independent counts prevent partial
-# project/repository counts from replacing the last verified snapshot.
+# Prefer one result set where it fits. The state queries are disjoint and
+# still checked against the combined total when split across multiple queries.
 $items = @{}
-$pages = [math]::Ceiling($total / 100)
-foreach ($page in 1..$pages) {
-  $result = Search-GitHub $baseQuery $page
-  if ($result.total_count -ne $total) { throw 'Search changed during pagination; retry later' }
-  foreach ($item in $result.items) {
-    if ($items.ContainsKey($item.html_url)) { throw 'Duplicate search page item; retry later' }
-    $items[$item.html_url] = $item
-  }
+if ($total -le 1000) {
+  Add-SearchItems $baseQuery $total $items
+} else {
+  Add-SearchItems $mergedQuery $merged $items
+  Add-SearchItems $openQuery $open $items
+  Add-SearchItems $closedQuery $closed $items
 }
 if ($items.Count -ne $total) { throw 'Missing search results; no statistics will be published' }
 $repos = @{}; $mergedRepos = @{}
@@ -179,7 +223,7 @@ Save-Utf8 (Join-Path $RepoRoot 'oss.yaml') ($sb.ToString().Replace("`r`n", "`n")
 $mdPath = Join-Path $RepoRoot 'portfolio.md'
 $md = Get-Content -Path $mdPath -Raw -Encoding utf8
 $statLine = @"
-С момента создания аккаунта GitHub учёл **$($activity.commit_contributions) коммитов** в публичных репозиториях. В доступной истории публичных репозиториев Eljees, включая форки, найдено **$($activity.pushes) пушей**.
+Число коммитов в публичных репозиториях, учтённых GitHub с момента создания аккаунта, — **$($activity.commit_contributions)**. Число пушей в доступной истории публичных репозиториев Eljees, включая форки, — **$($activity.pushes)**.
 
 На **$today** всего отправлено **$total** публичных PR в сторонние репозитории. Принято **$merged**, открыто **$open**, закрыто без слияния **$closed**. Хотя бы один PR принят в **$projects** из **$touched** репозиториев.
 "@
